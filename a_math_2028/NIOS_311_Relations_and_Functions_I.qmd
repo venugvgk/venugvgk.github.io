@@ -1,0 +1,587 @@
+---
+title: "Mathematics (311): Relations and Functions - I"
+subtitle: "NIOS Senior Secondary | Chapter Test with Answer Sheet"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+  docx:
+    toc: false
+    number-sections: false
+  pdf:
+    geometry: margin=2cm
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+# Question Paper {.unnumbered}
+
+**Time:** 1 hour 15 minutes  $\qquad$ **Maximum Marks:** 40
+
+**Name:** ______________________ $\qquad$ **Enrolment No.:** ______________________
+
+**General instructions**
+
+1. This paper has 17 questions. All questions are compulsory.
+2. Section A (Questions 1 to 11) carries 20 marks.
+3. Section B (Questions 12 to 17) carries 20 marks.
+4. Some questions in Section B have an internal choice. Attempt only one option.
+5. Show all steps in Section B. Marks are awarded for steps.
+
+## Section A (20 marks)
+
+### Multiple choice questions (1 mark each)
+
+Write the letter and the answer you choose.
+
+**1.** If $n(A) = 4$ and $n(B) = 3$, the number of relations from $A$ to $B$ is
+
+(a) $7$ $\qquad$ (b) $12$ $\qquad$ (c) $2^{7}$ $\qquad$ (d) $2^{12}$
+
+**2.** If $(2x - 1,\; y + 3) = (5,\; 1)$, then $(x, y)$ is
+
+(a) $(3, -2)$ $\qquad$ (b) $(2, -2)$ $\qquad$ (c) $(3, 4)$ $\qquad$ (d) $(-2, 3)$
+
+**3.** Let $A = \{1, 2, 3\}$ and $B = \{4, 5\}$. Which of the following is a function from $A$ to $B$?
+
+(a) $\{(1,4), (2,5)\}$
+
+(b) $\{(1,4), (1,5), (2,4), (3,5)\}$
+
+(c) $\{(1,5), (2,5), (3,5)\}$
+
+(d) $\{(4,1), (5,2)\}$
+
+**4.** The domain of $f(x) = \dfrac{1}{\sqrt{5 - x}}$, where $x \in \mathbb{R}$, is
+
+(a) $x \le 5$ $\qquad$ (b) $x < 5$ $\qquad$ (c) $x > 5$ $\qquad$ (d) $\mathbb{R} \setminus \{5\}$
+
+**5.** The range of $f(x) = x^2 + 1$, $-2 \le x \le 3$, is
+
+(a) $[5, 10]$ $\qquad$ (b) $[1, 5]$ $\qquad$ (c) $[1, 10]$ $\qquad$ (d) $[0, 10]$
+
+**6.** If $[x]$ denotes the greatest integer less than or equal to $x$, then $[-2.3] + [2.3]$ equals
+
+(a) $0$ $\qquad$ (b) $-1$ $\qquad$ (c) $1$ $\qquad$ (d) $-0.6$
+
+**7.** Which of the following is an odd function?
+
+(a) $x^3 - x$ $\qquad$ (b) $\lvert x \rvert$ $\qquad$ (c) $x^2 + 1$ $\qquad$ (d) $x + 1$
+
+**8.** The range of the signum function is
+
+(a) $\mathbb{R}$ $\qquad$ (b) $[-1, 1]$ $\qquad$ (c) $\{-1, 1\}$ $\qquad$ (d) $\{-1, 0, 1\}$
+
+### Objective type questions
+
+**9.** Match Column I with the correct option in Column II. *($1 \times 2 = 2$ marks)*
+
+| Column I | Column II |
+|:---|:---|
+| (i) Range of $f(x) = 7$, $x \in \mathbb{R}$ | P. $\mathbb{R}$ |
+| (ii) Range of $f(x) = \lvert x \rvert$, $x \in \mathbb{R}$ | Q. $\{7\}$ |
+| | R. $[0, \infty)$ |
+| | S. $(0, \infty)$ |
+
+**10.** Fill in the blanks. *($1 \times 4 = 4$ marks)*
+
+(i) If $n(A) = 3$ and $n(A \times B) = 18$, then $n(B) =$ ________.
+
+(ii) A relation from a set $A$ to a set $B$ is a ________ of $A \times B$.
+
+(iii) If some line parallel to the ________ cuts a graph at more than one point, the graph does not represent $y$ as a function of $x$.
+
+(iv) The graph of $y = \log x$ is the reflection of the graph of $y = e^x$ in the line ________.
+
+**11.** Read the passage and answer the questions that follow. *($1 \times 6 = 6$ marks)*
+
+> Let $A = \{2, 3, 4, 5\}$ and $B = \{4, 6, 9, 10\}$. A relation $R$ from $A$ to $B$ is defined by
+> $$R = \{(a, b) : a \in A,\ b \in B \text{ and } a \text{ divides } b\}.$$
+
+**(i)** The number of elements in $A \times B$ is
+
+(a) $8$ $\qquad$ (b) $16$ $\qquad$ (c) $12$ $\qquad$ (d) $256$
+
+**(ii)** The number of ordered pairs in $R$ is
+
+(a) $5$ $\qquad$ (b) $6$ $\qquad$ (c) $7$ $\qquad$ (d) $8$
+
+**(iii)** The domain of $R$ is
+
+(a) $\{2, 3, 4, 5\}$ $\qquad$ (b) $\{2, 3, 4\}$ $\qquad$ (c) $\{2, 3, 5\}$ $\qquad$ (d) $\{4, 6, 9, 10\}$
+
+**(iv)** The range of $R$ is
+
+(a) $\{4, 6, 10\}$ $\qquad$ (b) $\{2, 3, 4, 5\}$ $\qquad$ (c) $\{6, 9, 10\}$ $\qquad$ (d) $\{4, 6, 9, 10\}$
+
+**(v)** Is $R$ a function from $A$ to $B$?
+
+(a) Yes, because every element of $A$ is used
+
+(b) No, because some elements of $A$ have more than one image
+
+(c) Yes, because the range equals $B$
+
+(d) No, because some element of $B$ has no pre-image
+
+**(vi)** Which of the following subsets of $R$ is a function from $A$ to $B$?
+
+(a) $\{(2,4), (3,6), (4,4), (5,10)\}$
+
+(b) $\{(2,4), (3,6), (4,4)\}$
+
+(c) $\{(2,4), (2,6), (3,9), (4,4), (5,10)\}$
+
+(d) $\{(2,6), (3,9), (5,10)\}$
+
+## Section B (20 marks)
+
+### Very short answer questions (2 marks each)
+
+**12.** If $A = \{1, 2\}$, $B = \{3, 4\}$ and $C = \{4, 5\}$, find $A \times (B \cap C)$.
+
+**OR**
+
+Let $R = \{(x, y) : 2x + y = 9,\ x, y \in \mathbb{N}\}$. Write $R$ in roster form and state its domain and range.
+
+**13.** Find the domain of $f(x) = \dfrac{1}{(x - 2)(x + 5)}$, $x \in \mathbb{R}$.
+
+**OR**
+
+Find the domain of $g(x) = \sqrt{2x - 7}$, $x \in \mathbb{R}$.
+
+**14.** Examine whether $f(x) = \dfrac{x}{x^2 + 4}$ is even, odd or neither.
+
+### Short answer questions (4 marks each)
+
+**15.** Let $f(x) = x^2 - 4$ and $g(x) = x - 2$ be real functions. Find $f + g$, $f - g$, $fg$ and $\dfrac{f}{g}$.
+
+**OR**
+
+Let $f(x) = 3x^2 - 5$, $x \in \mathbb{R}$. Find (i) the image of $-2$ under $f$, (ii) $f(1) \times f(3)$, (iii) all $x$ such that $f(x) = 43$.
+
+**16.** Find the domain and range of $f(x) = \dfrac{x + 2}{x - 3}$, $x \in \mathbb{R}$.
+
+**OR**
+
+Find the domain and range of $f(x) = \sqrt{9 - x^2}$, $x \in \mathbb{R}$.
+
+### Long answer question (6 marks)
+
+**17.** Draw the graph of $f(x) = \lvert x - 2 \rvert$, $-1 \le x \le 5$. From the graph, write the domain and range. Give a reason why the graph represents a function, and examine whether $f$ is even, odd or neither.
+
+**OR**
+
+Draw the graph of the greatest integer function $f(x) = [x]$, $-2 \le x < 3$. Write its domain and range. Give a reason why the graph represents a function, and examine whether $f$ is even, odd or neither.
+
+::: {.callout-note appearance="minimal"}
+**End of question paper**
+:::
+
+{{< pagebreak >}}
+
+# Answer Sheet and Marking Guide {.unnumbered}
+
+**How to use this guide.** The mark splits below are a suggested step-marking scheme for this test, modelled on the half-mark and one-mark steps in the NIOS sample marking scheme. They are not an official NIOS scheme. Give credit for any other correct method.
+
+**Suggested time plan**
+
+| Part | Questions | Marks | Minutes |
+|:---|:---:|:---:|:---:|
+| Multiple choice | 1 to 8 | 8 | 12 |
+| Objective sets | 9 to 11 | 12 | 18 |
+| Very short answer | 12 to 14 | 6 | 12 |
+| Short answer | 15 and 16 | 8 | 18 |
+| Long answer | 17 | 6 | 12 |
+| Checking | | | 3 |
+| **Total** | | **40** | **75** |
+
+## Section A answers
+
+### Question 1: (d) $2^{12}$
+
+$$n(A \times B) = n(A) \cdot n(B) = 4 \times 3 = 12$$
+
+A relation is any subset of $A \times B$, so the number of relations is $2^{12} = 4096$.
+
+- **Why it scores full marks (1):** the correct option is stated with its value.
+- **Common mistakes:** choosing $12$, which counts ordered pairs and not relations. Choosing $2^7$ by adding $4 + 3$.
+
+### Question 2: (a) $(3, -2)$
+
+Equal ordered pairs have equal corresponding components: $2x - 1 = 5$ gives $x = 3$, and $y + 3 = 1$ gives $y = -2$.
+
+- **Why it scores full marks (1):** both components are correct and in the right order.
+- **Common mistakes:** sign error giving $y = 4$. Equating the first component of one pair with the second component of the other.
+
+### Question 3: (c) $\{(1,5), (2,5), (3,5)\}$
+
+Every element of $A$ has exactly one image in $B$.
+
+- **Why it scores full marks (1):** it meets both conditions, "every element" and "exactly one image".
+- **Common mistakes:** choosing (a), where $3$ has no image. Rejecting (c) because the images repeat. Repeated images are allowed; this is a constant function.
+
+### Question 4: (b) $x < 5$
+
+The square root needs $5 - x \ge 0$, and the denominator needs $5 - x \ne 0$. Together, $5 - x > 0$.
+
+- **Why it scores full marks (1):** both restrictions are applied.
+- **Common mistakes:** choosing $x \le 5$ (forgets the denominator) or $\mathbb{R} \setminus \{5\}$ (forgets the square root).
+
+### Question 5: (c) $[1, 10]$
+
+The interval $[-2, 3]$ contains $0$, so the minimum is $f(0) = 1$. The maximum is $f(3) = 10$.
+
+- **Why it scores full marks (1):** the minimum is taken inside the interval, not only at its ends.
+- **Common mistakes:** writing $[f(-2), f(3)] = [5, 10]$.
+
+### Question 6: (b) $-1$
+
+$[-2.3] = -3$ and $[2.3] = 2$, so the sum is $-1$.
+
+- **Why it scores full marks (1):** the greatest integer is correctly taken to the left on the number line.
+- **Common mistakes:** taking $[-2.3] = -2$, which gives $0$.
+
+### Question 7: (a) $x^3 - x$
+
+$$f(-x) = -x^3 + x = -(x^3 - x) = -f(x)$$
+
+- **Why it scores full marks (1):** it is the only option satisfying $f(-x) = -f(x)$.
+- **Common mistakes:** calling $x + 1$ odd because the power of $x$ is $1$. The constant term breaks the property.
+
+### Question 8: (d) $\{-1, 0, 1\}$
+
+$$
+\operatorname{sgn}(x) =
+\begin{cases}
+1, & x > 0 \\
+0, & x = 0 \\
+-1, & x < 0
+\end{cases}
+$$
+
+- **Why it scores full marks (1):** the range is a set of three separate values.
+- **Common mistakes:** writing the interval $[-1, 1]$, or leaving out $0$.
+
+### Question 9: (i) Q, (ii) R
+
+- **Why it scores full marks (2):** one mark for each correct match.
+- **Common mistakes:** matching a constant function with $\mathbb{R}$ (that is its domain). Choosing $(0, \infty)$ for $\lvert x \rvert$, although $\lvert 0 \rvert = 0$.
+
+### Question 10
+
+| Part | Answer | Common mistake |
+|:---:|:---|:---|
+| (i) | $6$, since $18 = 3 \times n(B)$ | Subtracting to get $15$ |
+| (ii) | subset | Writing "element" or "function" |
+| (iii) | $y$-axis | Writing $x$-axis |
+| (iv) | $y = x$ | Writing "$x$-axis" or "$y = -x$" |
+
+- **Why it scores full marks (4):** each blank uses the exact mathematical term, one mark each.
+
+### Question 11
+
+$$R = \{(2,4), (2,6), (2,10), (3,6), (3,9), (4,4), (5,10)\}$$
+
+| Part | Answer | Reason |
+|:---:|:---|:---|
+| (i) | (b) $16$ | $4 \times 4 = 16$ |
+| (ii) | (c) $7$ | Count the pairs listed above |
+| (iii) | (a) $\{2, 3, 4, 5\}$ | Set of first components |
+| (iv) | (d) $\{4, 6, 9, 10\}$ | Set of second components |
+| (v) | (b) | $2$ and $3$ each have more than one image |
+| (vi) | (a) | Each element of $A$ appears exactly once as a first component |
+
+- **Why it scores full marks (6):** one mark per part. Writing $R$ in roster form first, as rough work, makes parts (ii) to (vi) quick and reliable.
+- **Common mistakes:** missing $(4,4)$ or $(2,10)$. Reading "$a$ divides $b$" backwards. In (iv), listing a repeated element twice. In (vi), choosing (b) or (d), which leave an element of $A$ without an image.
+
+## Section B answers
+
+### Question 12 (2 marks)
+
+**Model answer**
+
+$$B \cap C = \{4\}$$
+
+$$A \times (B \cap C) = \{(1, 4),\ (2, 4)\}$$
+
+| Step | Marks |
+|:---|:---:|
+| Finding $B \cap C$ | 1 |
+| Correct Cartesian product | 1 |
+
+- **Why it scores full marks:** the intermediate set is shown, and the answer is a set of ordered pairs with correct brackets.
+- **Common mistakes:** using $B \cup C$. Writing $(4, 1)$ instead of $(1, 4)$. Dropping the outer braces.
+
+**OR: model answer**
+
+Since $y = 9 - 2x$ must be a natural number, $x = 1, 2, 3, 4$.
+
+$$R = \{(1,7), (2,5), (3,3), (4,1)\}$$
+
+$$\text{Domain} = \{1, 2, 3, 4\}, \qquad \text{Range} = \{1, 3, 5, 7\}$$
+
+| Step | Marks |
+|:---|:---:|
+| Roster form | 1 |
+| Domain | $\tfrac{1}{2}$ |
+| Range | $\tfrac{1}{2}$ |
+
+- **Why it scores full marks:** all three things asked for are labelled separately.
+- **Common mistakes:** including $x = 0$, which is not a natural number in this course. Allowing negative values of $y$.
+
+### Question 13 (2 marks)
+
+**Model answer**
+
+$f(x)$ is not defined when the denominator is zero:
+
+$$(x - 2)(x + 5) = 0 \implies x = 2 \text{ or } x = -5$$
+
+$$\text{Domain} = \mathbb{R} \setminus \{-5, 2\}$$
+
+| Step | Marks |
+|:---|:---:|
+| Setting the denominator equal to zero and solving | 1 |
+| Writing the domain | 1 |
+
+- **Why it scores full marks:** it states the condition, solves it and ends with the domain as a set.
+- **Common mistakes:** excluding $5$ instead of $-5$. Stopping at "$x = 2, -5$", which names the excluded values and not the domain.
+
+**OR: model answer**
+
+For $g(x)$ to be real,
+
+$$2x - 7 \ge 0 \implies x \ge \frac{7}{2}$$
+
+$$\text{Domain} = \left[\tfrac{7}{2}, \infty\right)$$
+
+| Step | Marks |
+|:---|:---:|
+| Writing the inequality | 1 |
+| Solving it and stating the domain | 1 |
+
+- **Why it scores full marks:** the endpoint is included and the reason is given.
+- **Common mistakes:** writing $x > \frac{7}{2}$. The value $\sqrt{0} = 0$ is allowed.
+
+### Question 14 (2 marks)
+
+**Model answer**
+
+The domain is $\mathbb{R}$, since $x^2 + 4 \ne 0$. For every $x \in \mathbb{R}$,
+
+$$f(-x) = \frac{-x}{(-x)^2 + 4} = -\frac{x}{x^2 + 4} = -f(x)$$
+
+Therefore $f$ is an **odd** function.
+
+| Step | Marks |
+|:---|:---:|
+| Finding and simplifying $f(-x)$ | 1 |
+| Comparing with $-f(x)$ and concluding | 1 |
+
+- **Why it scores full marks:** the proof holds for every $x$ and ends with a clear conclusion.
+- **Common mistakes:** testing only one number such as $x = 1$, which does not prove the result. Writing $(-x)^2 = -x^2$.
+
+### Question 15 (4 marks)
+
+**Model answer**
+
+$$(f + g)(x) = (x^2 - 4) + (x - 2) = x^2 + x - 6$$
+
+$$(f - g)(x) = (x^2 - 4) - (x - 2) = x^2 - x - 2$$
+
+$$(fg)(x) = (x^2 - 4)(x - 2) = x^3 - 2x^2 - 4x + 8$$
+
+$$\left(\frac{f}{g}\right)(x) = \frac{(x - 2)(x + 2)}{x - 2} = x + 2, \qquad x \ne 2$$
+
+| Step | Marks |
+|:---|:---:|
+| $f + g$ | 1 |
+| $f - g$ | 1 |
+| $fg$ | 1 |
+| $\frac{f}{g}$ with the condition $x \ne 2$ | 1 |
+
+- **Why it scores full marks:** each result is simplified, and the restriction on the quotient is stated.
+- **Common mistakes:** writing $f - g = x^2 - x - 6$ (the minus sign is not applied to $-2$). Leaving out $x \ne 2$ after cancelling. This is the mistake to watch for most.
+
+**OR: model answer**
+
+(i) $f(-2) = 3(-2)^2 - 5 = 7$
+
+(ii) $f(1) = -2$ and $f(3) = 22$, so $f(1) \times f(3) = -44$
+
+(iii) $3x^2 - 5 = 43 \implies x^2 = 16 \implies x = \pm 4$
+
+| Step | Marks |
+|:---|:---:|
+| Part (i) | 1 |
+| Part (ii) | 1 |
+| Forming and simplifying the equation in (iii) | 1 |
+| Both values of $x$ | 1 |
+
+- **Why it scores full marks:** substitution is shown and both roots are given.
+- **Common mistakes:** computing $(-2)^2$ as $-4$. Giving only $x = 4$. Reading $f(1) \times f(3)$ as $f(1 \times 3)$.
+
+### Question 16 (4 marks)
+
+**Model answer**
+
+*Domain:* $f(x)$ is undefined only when $x - 3 = 0$. So
+
+$$\text{Domain} = \mathbb{R} \setminus \{3\}$$
+
+*Range:* let $y = \dfrac{x + 2}{x - 3}$. Then
+
+$$y(x - 3) = x + 2$$
+
+$$x(y - 1) = 3y + 2$$
+
+$$x = \frac{3y + 2}{y - 1}$$
+
+A real value of $x$ exists only when $y \ne 1$. (This $x$ is never $3$, because that would need $3y + 2 = 3y - 3$.) So
+
+$$\text{Range} = \mathbb{R} \setminus \{1\}$$
+
+| Step | Marks |
+|:---|:---:|
+| Domain with reason | 1 |
+| Putting $y = f(x)$ and cross-multiplying | 1 |
+| Expressing $x$ in terms of $y$ | 1 |
+| Range | 1 |
+
+- **Why it scores full marks:** the range is derived, not guessed.
+- **Common mistakes:** writing the range as $\mathbb{R} \setminus \{3\}$, copying the domain. Substituting a few values of $x$ and guessing the range.
+
+**OR: model answer**
+
+*Domain:* we need $9 - x^2 \ge 0$, so $x^2 \le 9$, which gives
+
+$$\text{Domain} = [-3, 3]$$
+
+*Range:* let $y = \sqrt{9 - x^2}$. Then $y \ge 0$. As $x$ varies over $[-3, 3]$, $9 - x^2$ takes every value from $0$ to $9$. So
+
+$$\text{Range} = [0, 3]$$
+
+| Step | Marks |
+|:---|:---:|
+| Inequality for the domain | 1 |
+| Domain | 1 |
+| Observing $y \ge 0$ and finding the extreme values | 1 |
+| Range | 1 |
+
+- **Why it scores full marks:** both intervals are closed and each is justified.
+- **Common mistakes:** solving $x^2 \le 9$ as $x \le \pm 3$. Writing the range as $[-3, 3]$, although a square root is never negative.
+
+### Question 17 (6 marks)
+
+**Model answer**
+
+$$
+f(x) = \lvert x - 2 \rvert =
+\begin{cases}
+2 - x, & -1 \le x < 2 \\
+x - 2, & 2 \le x \le 5
+\end{cases}
+$$
+
+| $x$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $3$ | $2$ | $1$ | $0$ | $1$ | $2$ | $3$ |
+
+```{python}
+#| label: fig-modulus
+#| fig-cap: "Graph of the modulus function on the given interval"
+#| fig-width: 5
+#| fig-height: 3.2
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([-1, 2, 5], [3, 0, 3], color="black")
+ax.plot([-1, 5], [3, 3], "ko")
+ax.plot([2], [0], "ko")
+ax.set_xticks(range(-2, 7))
+ax.set_yticks(range(0, 5))
+ax.set_xlim(-2, 6)
+ax.set_ylim(-0.5, 4)
+ax.axhline(0, color="gray", linewidth=0.8)
+ax.axvline(0, color="gray", linewidth=0.8)
+ax.grid(alpha=0.3)
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+plt.show()
+```
+
+- **Domain:** $[-1, 5]$
+- **Range:** $[0, 3]$
+- **Function:** every line parallel to the $y$-axis, for $x$ in the domain, cuts the graph at exactly one point.
+- **Even or odd:** **neither**. $f(1) = 1$ but $f(-1) = 3$, so $f(-1)$ equals neither $f(1)$ nor $-f(1)$. Also, the domain is not symmetric about $0$.
+
+| Step | Marks |
+|:---|:---:|
+| Table of values or piecewise definition | 1 |
+| Correct graph with labelled axes, scale and end points | 2 |
+| Domain and range | 1 |
+| Reason using the vertical line test | 1 |
+| "Neither", with justification | 1 |
+
+- **Why it scores full marks:** every part of the question is answered under its own heading, and each claim has a reason.
+- **Common mistakes:** drawing the V with its corner at the origin or at $x = -2$. Extending the graph beyond the interval. Saying $f$ is even because the V looks symmetric; it is symmetric about $x = 2$, not about the $y$-axis.
+
+{{< pagebreak >}}
+
+**OR: model answer**
+
+| Interval | $-2 \le x < -1$ | $-1 \le x < 0$ | $0 \le x < 1$ | $1 \le x < 2$ | $2 \le x < 3$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $[x]$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+
+```{python}
+#| label: fig-step
+#| fig-cap: "Graph of the greatest integer function on the given interval"
+#| fig-width: 5
+#| fig-height: 3.6
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+for n in range(-2, 3):
+    ax.plot([n, n + 1], [n, n], color="black")
+    ax.plot(n, n, "o", color="black")
+    ax.plot(n + 1, n, "o", markerfacecolor="white", markeredgecolor="black")
+ax.set_xticks(range(-3, 5))
+ax.set_yticks(range(-3, 4))
+ax.set_xlim(-3, 4)
+ax.set_ylim(-3, 3)
+ax.axhline(0, color="gray", linewidth=0.8)
+ax.axvline(0, color="gray", linewidth=0.8)
+ax.grid(alpha=0.3)
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+plt.show()
+```
+
+- **Domain:** $[-2, 3)$
+- **Range:** $\{-2, -1, 0, 1, 2\}$
+- **Function:** at each integer, only the filled point belongs to the graph, so a line parallel to the $y$-axis cuts it exactly once.
+- **Even or odd:** **neither**. $[1.5] = 1$ but $[-1.5] = -2$, so $f(-1.5)$ equals neither $f(1.5)$ nor $-f(1.5)$.
+
+| Step | Marks |
+|:---|:---:|
+| Intervals and values | 1 |
+| Correct steps with filled and open circles | 2 |
+| Domain and range | 1 |
+| Reason using the vertical line test | 1 |
+| "Neither", with justification | 1 |
+
+- **Why it scores full marks:** the open and filled circles show exactly which value is taken at each jump.
+- **Common mistakes:** joining the steps with vertical lines, which destroys the function property. Swapping open and filled circles. Writing the range as $[-2, 2]$ instead of a set of integers.
+
+## Revision checklist for students
+
+1. Write sets with braces $\{\ \}$, ordered pairs with parentheses, and intervals with the correct open or closed ends.
+2. For a domain, check denominators and square roots.
+3. For a range, solve for $x$ in terms of $y$, or find the least and greatest values.
+4. For even or odd, prove it for all $x$. To disprove it, one counterexample is enough.
+5. After cancelling a factor, keep the restriction.

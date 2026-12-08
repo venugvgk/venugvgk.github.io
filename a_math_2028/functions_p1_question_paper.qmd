@@ -1,0 +1,95 @@
+---
+title: "Pure Mathematics 1: Functions"
+subtitle: "Practice Question Paper"
+format:
+  docx:
+    toc: false
+    number-sections: false
+---
+
+## Instructions
+
+- Time allowed: **1 hour 15 minutes**
+- Total marks: **50**
+- Answer **all** questions.
+- Show all necessary working. Answers without working may not earn full marks.
+- Give non-exact answers to 3 significant figures unless told otherwise.
+- Syllabus focus: domain and range, composite functions, inverse functions, transformations of graphs and graph sketching. No calculus is needed.
+
+\newpage
+
+**1** The functions $f$ and $g$ are defined by
+$$f(x)=3x-5 \quad\text{for } x\in\mathbb{R},\qquad g(x)=x^2+2 \quad\text{for } x\in\mathbb{R}.$$
+
+(a) Find and simplify expressions for $fg(x)$ and $gf(x)$. **[2]**
+
+(b) Hence solve the equation $gf(x)=18$. **[3]**
+
+**2** The function $f$ is defined by
+$$f(x)=2x^2-8x+11 \quad\text{for } x\ge k,$$
+where $k$ is a constant.
+
+(a) Express $f(x)$ in the form $a(x+b)^2+c$, where $a$, $b$ and $c$ are constants. **[2]**
+
+(b) State the smallest value of $k$ for which $f$ is a one-one function. **[1]**
+
+For the rest of this question, use the value of $k$ found in part (b).
+
+(c) Find an expression for $f^{-1}(x)$. **[3]**
+
+(d) State the domain of $f^{-1}$. **[1]**
+
+**3** The function $f$ is defined by
+$$f(x)=\frac{2x+1}{x-3} \quad\text{for } x\in\mathbb{R},\ x\ne 3.$$
+
+(a) Find an expression for $f^{-1}(x)$. **[3]**
+
+(b) State the domain and the range of $f^{-1}$. **[2]**
+
+(c) Find the value of $f^{-1}(5)$. **[1]**
+
+**4** The functions $f$ and $g$ are defined by
+$$f(x)=x^2-4x+7 \quad\text{for } x\ge 2,$$
+$$g(x)=\sqrt{x-3} \quad\text{for } x\ge 3.$$
+
+(a) Find the range of $f$. **[2]**
+
+(b) Explain why the composite function $gf$ can be formed. **[1]**
+
+(c) Show that $gf(x)=x-2$. **[3]**
+
+(d) Find the inverse function $(gf)^{-1}(x)$. **[1]**
+
+\newpage
+
+**5** The function $f$ is defined by $f(x)=2x^2+8x+3$ for $x\in\mathbb{R}$.
+
+(a) Express $f(x)$ in the form $a(x+b)^2+c$. **[2]**
+
+(b) Describe fully a sequence of three transformations that transforms the curve $y=x^2$ to the curve $y=f(x)$. **[3]**
+
+(c) The curve $y=f(x)$ is reflected in the $x$-axis and then translated by $\begin{pmatrix}1\\3\end{pmatrix}$. Find the equation of the resulting curve, giving your answer in the form $y=p(x+q)^2+r$. **[3]**
+
+**6** The function $f$ is defined by $f(x)=(x+2)(x-1)^2$ for $x\in\mathbb{R}$.
+
+(a) Sketch the curve $y=f(x)$, stating the coordinates of the points where the curve meets the axes. **[3]**
+
+(b) Sketch the curve $y=f(x+1)$, stating the coordinates of the points where the curve meets the axes. **[3]**
+
+(c) The curve $y=f(x)$ has a maximum point at $(-1,4)$. State the number of real solutions of each equation, giving a reason in each case.
+
+- (i) $f(x)=3$
+- (ii) $f(x)=5$
+
+**[3]**
+
+**7** The function $f$ is defined by
+$$f(x)=\sqrt{2x-3}+1 \quad\text{for } x\ge \tfrac32.$$
+
+(a) Find an expression for $f^{-1}(x)$ and state its domain. **[3]**
+
+(b) On a single diagram, sketch the graphs of $y=f(x)$ and $y=f^{-1}(x)$, showing the coordinates of the end-point of each graph and the geometrical relationship between the two graphs. **[3]**
+
+(c) Find the $x$-coordinate of the point where the graphs of $y=f(x)$ and $y=f^{-1}(x)$ meet. **[2]**
+
+**END OF PAPER**
