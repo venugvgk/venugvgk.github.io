@@ -1,5 +1,23 @@
 [
   {
+    "listing": "/a_math_2028/index.html",
+    "items": [
+      "/a_math_2028/1-quadratics/session6-quadratic-curve-and-line.html",
+      "/a_math_2028/1-quadratics/session5-summary-session1-4.html",
+      "/a_math_2028/1-quadratics/session4-lecture-notes-quadratic-formula.html",
+      "/a_math_2028/1-quadratics/session3-self-check-sketching-quadratics.html",
+      "/a_math_2028/1-quadratics/session3-lecture-notes-sketching-quadratics.html",
+      "/a_math_2028/1-quadratics/session2-lecture-notes-linear-quadratic.html",
+      "/a_math_2028/1-quadratics/session2-quadratic-explorations-answers.html",
+      "/a_math_2028/1-quadratics/session2-prework-quadratic-explorations.html",
+      "/a_math_2028/1-quadratics/session1-lecture-notes-linear-equations.html",
+      "/a_math_2028/1-quadratics/session1-self-check-linear-equations.html",
+      "/a_math_2028/1-quadratics/session1-revision-of-linear-equations.html",
+      "/a_math_2028/1-quadratics/session1-prework-linear-equations.html",
+      "/a_math_2028/0-preparation/prep.html"
+    ]
+  },
+  {
     "listing": "/grade_6_math_2026/index.html",
     "items": [
       "/grade_6_math_2026/fractions-more-practice-LCM.html",
@@ -283,24 +301,6 @@
       "/education/rethinking-responsibility.html",
       "/education/kandukuri-phule.html",
       "/education/kaka-muttai-philosophy.html"
-    ]
-  },
-  {
-    "listing": "/a_math_2028/index.html",
-    "items": [
-      "/a_math_2028/1-quadratics/session6-quadratic-curve-and-line.html",
-      "/a_math_2028/1-quadratics/session5-summary-session1-4.html",
-      "/a_math_2028/1-quadratics/session4-lecture-notes-quadratic-formula.html",
-      "/a_math_2028/1-quadratics/session3-self-check-sketching-quadratics.html",
-      "/a_math_2028/1-quadratics/session3-lecture-notes-sketching-quadratics.html",
-      "/a_math_2028/1-quadratics/session2-lecture-notes-linear-quadratic.html",
-      "/a_math_2028/1-quadratics/session2-quadratic-explorations-answers.html",
-      "/a_math_2028/1-quadratics/session2-prework-quadratic-explorations.html",
-      "/a_math_2028/1-quadratics/session1-lecture-notes-linear-equations.html",
-      "/a_math_2028/1-quadratics/session1-self-check-linear-equations.html",
-      "/a_math_2028/1-quadratics/session1-revision-of-linear-equations.html",
-      "/a_math_2028/1-quadratics/session1-prework-linear-equations.html",
-      "/a_math_2028/0-preparation/prep.html"
     ]
   }
 ]
