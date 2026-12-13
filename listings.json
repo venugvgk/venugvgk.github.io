@@ -18,15 +18,6 @@
     ]
   },
   {
-    "listing": "/grade_6_math_2026/index.html",
-    "items": [
-      "/grade_6_math_2026/fractions-more-practice-LCM.html",
-      "/grade_6_math_2026/fractions-4-operations.html",
-      "/grade_6_math_2026/properties-of-number-sets.html",
-      "/grade_6_math_2026/types-of-numbers.html"
-    ]
-  },
-  {
     "listing": "/blog/index.html",
     "items": [
       "/blog/palnadu-kathalu-sujata-velpuri/index.html",
@@ -301,6 +292,17 @@
       "/education/rethinking-responsibility.html",
       "/education/kandukuri-phule.html",
       "/education/kaka-muttai-philosophy.html"
+    ]
+  },
+  {
+    "listing": "/grade_6_math_2026/index.html",
+    "items": [
+      "/grade_6_math_2026/integers-2.html",
+      "/grade_6_math_2026/integers-1.html",
+      "/grade_6_math_2026/fractions-more-practice-LCM.html",
+      "/grade_6_math_2026/fractions-4-operations.html",
+      "/grade_6_math_2026/properties-of-number-sets.html",
+      "/grade_6_math_2026/types-of-numbers.html"
     ]
   }
 ]
