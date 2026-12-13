@@ -67,7 +67,7 @@ But $0\times0=0$, not $5$.
 
 In fact, if any number $k$ were the answer to $\frac{5}{0}=k$, checking it would require $0\times k=5$. But zero multiplied by any number is always $0$, never $5$.
 
-**Conclusion:** Division by zero is mathematically undefined. Dividing by zero breaks the logical rules of mathematics.
+**Conclusion:** Division by zero is mathematically undefined. No number can be the answer to a non-zero number divided by zero, and 0 ÷ 0 has no single answer.
 
 ### Multiplying and Dividing Integers: Step-by-Step Proofs
 
@@ -104,8 +104,6 @@ What is $6\div(-2)$? Is the answer $+3$ or $-3$?
 - Different signs produce a negative result:
   - $(+)\times(-)=(-)$ and $(-)\times(+) = (-)$.
   - $(+)\div(-)=(-)$ and $(-)\div(+) = (-)$.
-
-**Visual poster note:** Refer to `integer_operations_rules.png` for a summary of multiplication and division sign rules and a balance-scale illustration of why division by zero is undefined.
 
 ### Bonus Topic: Exponents and Negative Exponents
 

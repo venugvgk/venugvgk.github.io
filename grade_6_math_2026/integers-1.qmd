@@ -73,7 +73,9 @@ Negative numbers represent opposite directions or states relative to a starting 
 | Temperature | Above freezing ($+20^\circ\text{C}$) | Below freezing ($-2^\circ\text{C}$) |
 | Travel and distance | Right/east ($+20\text{ km}$ to Rayakottai) | Left/west ($-25\text{ km}$ to Hosur) |
 
-**Visual diagram note:** Refer to `height_depth_number_line.png` in your study materials. Ground level represents $0\text{ m}$. A tree reaching $6\text{ m}$ above ground has a height of $+6\text{ m}$. A pit dug $6\text{ m}$ below ground has a height of $-6\text{ m}$, or a depth of $6\text{ m}$.
+refer to the picture below. Ground level represents $0\text{ m}$. A tree reaching $6\text{ m}$ above ground has a height of $+6\text{ m}$. A pit dug $6\text{ m}$ below ground has a height of $-6\text{ m}$, or a depth of $6\text{ m}$.
+
+![](integers-1-height-depth.jpg)
 
 #### The Golden Rule of Direction in Questions
 
