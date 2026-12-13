@@ -1,0 +1,181 @@
+---
+title: Integer Multiplication, Division, and Exponents
+date: 2026-11-16
+page-layout: article
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: false
+---
+
+Welcome to this self-study guide for Grade 6 Mathematics. The notes are divided into two parts and explain integers and number systems step by step. This is the second part. Part 1 is [here](integers-1.qmd).
+
+## Part 2: Operations with Zero, Integer Multiplication and Division, and Exponents
+
+### The Grand Map of Number Families
+
+In mathematics, each number set fits inside a larger set. Here is a roadmap of number families from Grade 6 to Grade 12:
+
+```text
+Complex Numbers (All Numbers)
+├── Real Numbers
+│   ├── Rational Numbers (Fractions, Decimals, Integers)
+│   │   └── Integers (..., -2, -1, 0, 1, 2, ...)
+│   │       └── Whole Numbers (0, 1, 2, 3, ...)
+│   │           └── Natural Numbers (1, 2, 3, ...)
+│   └── Irrational Numbers (Numbers that cannot be written as fractions)
+└── Imaginary Numbers (Unreal numbers, studied in Grade 12)
+```
+
+#### Important Inclusion Rules
+
+- Every natural number is also a whole number ($1, 2, 3 \in \text{Whole}$).
+- Every whole number is also an integer ($0, 1, 2 \in \text{Integers}$).
+- Every integer is also a rational number because an integer $n$ can be written as a fraction $\frac{n}{1}$ (for example, $-2=\frac{-2}{1}$).
+
+### Operations with Zero and Why Division by Zero Is Undefined
+
+We know how zero works in addition, subtraction, and multiplication:
+
+- Addition/subtraction: $5+0=5$ and $5-0=5$.
+- Multiplication: $5\times0=0$ and $0\times0=0$.
+
+But what happens when we try to divide by zero, as in $5\div0$?
+
+#### The Inverse Operation Rule
+
+Multiplication and division are inverse operations. If an operation works in one direction, it must work in reverse:
+
+$$\text{If } \frac{a}{b}=c,\text{ then } b\times c=a$$
+
+- Verification: $\frac{6}{2}=3 \implies 2\times3=6$. This rule holds for all valid numbers.
+
+#### Testing Division by Zero
+
+Suppose someone claims that $5\div0=5$. The inverse operation rule would require:
+
+$$\text{If } \frac{5}{0}=5,\text{ then }0\times5\text{ must equal }5$$
+
+But $0\times5=0$, not $5$.
+
+What if someone claims that $5\div0=0$? The inverse operation rule would require:
+
+$$\text{If } \frac{5}{0}=0,\text{ then }0\times0\text{ must equal }5$$
+
+But $0\times0=0$, not $5$.
+
+In fact, if any number $k$ were the answer to $\frac{5}{0}=k$, checking it would require $0\times k=5$. But zero multiplied by any number is always $0$, never $5$.
+
+**Conclusion:** Division by zero is mathematically undefined. Dividing by zero breaks the logical rules of mathematics.
+
+### Multiplying and Dividing Integers: Step-by-Step Proofs
+
+We can prove the sign rules for multiplying and dividing negative numbers using the inverse operation rule.
+
+#### Dividing a Negative Number by a Negative Number
+
+What is $(-6)\div(-2)$?
+
+- Any non-zero number divided by itself equals $1$: $\frac{5}{5}=1 \implies \frac{-5}{-5}=1$.
+- There are $6$ groups of $(-1)$ in $(-6)$.
+- Therefore, a negative number divided by a negative number gives a positive result: $\frac{-6}{-2}=+3$.
+
+#### Proof: Negative Times Positive Is Negative
+
+Using $\frac{-6}{-2}=3$ and the inverse operation rule, $\frac{a}{b}=c \implies b\times c=a$:
+
+$$(-2)\times3=-6$$
+
+**Rule:** A negative number multiplied by a positive number is negative.
+
+#### Proof: Negative Times Negative Is Positive
+
+What is $6\div(-2)$? Is the answer $+3$ or $-3$?
+
+- Suppose the answer were $+3$. Then $(-2)\times(+3)$ would have to equal $6$. But we have shown that $(-2)\times3=-6$, not $+6$, so $+3$ is wrong.
+- Therefore, $\frac{6}{-2}=-3$, and $(-2)\times(-3)=+6$.
+
+#### The Golden Rule of Signs
+
+- Same signs produce a positive result:
+  - $(+)\times(+)=(+)$ and $(-)\times(-)=(+)$.
+  - $(+)\div(+)=(+)$ and $(-)\div(-)=(+)$.
+- Different signs produce a negative result:
+  - $(+)\times(-)=(-)$ and $(-)\times(+) = (-)$.
+  - $(+)\div(-)=(-)$ and $(-)\div(+) = (-)$.
+
+**Visual poster note:** Refer to `integer_operations_rules.png` for a summary of multiplication and division sign rules and a balance-scale illustration of why division by zero is undefined.
+
+### Bonus Topic: Exponents and Negative Exponents
+
+Repeated addition can be written as multiplication: $2+2+2+2=2\times4=8$.
+
+Repeated multiplication can be written using exponents (powers): $2\times2\times2=2^3$ (read as “2 to the power of 3”).
+
+- Base: $2$
+- Exponent: $3$
+
+#### Rules of Exponents
+
+1. **Multiplying powers with the same base**
+
+   $$2^3\times2^4=(2\times2\times2)\times(2\times2\times2\times2)=2^{3+4}=2^7$$
+
+   Rule: Add the exponents: $a^m\times a^n=a^{m+n}$.
+
+2. **Dividing powers with the same base**
+
+   $$\frac{2^4}{2^3}=\frac{2\times2\times2\times2}{2\times2\times2}=2^{4-3}=2^1=2$$
+
+   Rule: Subtract the exponent in the denominator from the exponent in the numerator: $\frac{a^m}{a^n}=a^{m-n}$.
+
+3. **Negative exponents**
+
+   Using the division rule, consider $\frac{2^3}{2^4}$:
+
+   $$\frac{2^3}{2^4}=2^{3-4}=2^{-1}$$
+
+   Expanding the factors gives:
+
+   $$\frac{2\times2\times2}{2\times2\times2\times2}=\frac{1}{2}$$
+
+   Therefore, $2^{-1}=\frac{1}{2^1}=\frac{1}{2}$ and $2^{-2}=\frac{1}{2^2}=\frac{1}{4}$.
+
+**Rule for negative exponents:** A negative exponent indicates the reciprocal:
+
+$$a^{-n}=\frac{1}{a^n}$$
+
+### Part 2 Practice Questions and Worked Answers
+
+#### Question 1: Sign Rules
+
+Evaluate the following products and quotients:
+
+1. $(-4)\times(-5)$
+2. $(-12)\div(3)$
+3. $6\times(-7)$
+
+**Solutions:**
+
+1. $(-4)\times(-5)=+20$ (same signs give a positive result).
+2. $(-12)\div3=-4$ (different signs give a negative result).
+3. $6\times(-7)=-42$ (different signs give a negative result).
+
+#### Question 2: Logical Proof Check
+
+Explain why $8\div0$ is not equal to $0$.
+
+**Answer:** If $8\div0=0$, then the inverse operation rule would require $0\times0=8$. However, $0\times0=0$, not $8$. Thus, division by zero is undefined.
+
+#### Question 3: Exponent Challenge
+
+Simplify $\frac{3^5\times3^2}{3^4}$ and express it as a single power.
+
+**Solution:**
+
+- Step 1 (numerator): $3^5\times3^2=3^{5+2}=3^7$.
+- Step 2 (division): $\frac{3^7}{3^4}=3^{7-4}=3^3$.
+- **Final answer:** $3^3=27$.
+
+*Lecture notes compiled from classroom recordings on Grade 6 Mathematics.*

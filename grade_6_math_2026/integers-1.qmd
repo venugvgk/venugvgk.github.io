@@ -1,0 +1,169 @@
+---
+title: Discovering Integers and Addition/Subtraction
+date: 2026-11-09
+page-layout: article
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: false
+---
+
+Welcome to this self-study guide for Grade 6 Mathematics. The notes are divided into two parts and explain integers and number systems step by step. This is the first part. Part 2 is [here](integers-2.qmd).
+
+## Part 1: Discovering Integers, Real-World Direction, and Addition/Subtraction Rules
+
+### The Journey of Numbers: Building Our Number System
+
+When you first started learning mathematics, you began with numbers for counting objects. As you grew older, mathematicians expanded the number system whenever a new problem needed to be solved.
+
+```text
+Natural Numbers (1, 2, 3...)
+   └── Add Zero ──> Whole Numbers (0, 1, 2, 3...)
+         └── Add Fractions/Decimals ──> Rational Numbers
+               └── Add Negative Numbers ──> Integers & Beyond
+```
+
+#### The Four Groups of Numbers You Have Learned
+
+1. **Natural numbers (counting numbers)**
+   - What they are: The numbers $1, 2, 3, 4, 5, \dots$ up to infinity ($\infty$).
+   - Why we use them: To count discrete items, such as apples or sheep.
+   - Key feature: There are no numbers between $1$ and $2$ in the natural numbers.
+2. **Whole numbers**
+   - What they are: All natural numbers plus zero: $0, 1, 2, 3, 4, \dots$
+   - Key feature: $0$ represents the total absence of items.
+3. **Fractions and decimals**
+   - Why we need them: Whole items can be divided into pieces. For example, sharing $10$ apples among $4$ people gives each person $2\frac{1}{2}$ or $2.5$ apples.
+   - How many exist? Between any two whole numbers, there are infinitely many fractions and decimals. You can find a midpoint by adding the numbers and dividing by $2$:
+
+     $$\text{Midpoint} = \frac{a+b}{2}$$
+
+     Between $1$ and $2$, the midpoint is $\frac{1+2}{2}=\frac{3}{2}=1.5$. Between $1$ and $1.5$, the midpoint is $\frac{1+1.5}{2}=1.25$, and this process can continue.
+4. **Integers**
+   - What they are: All whole numbers and their negative opposites: $\dots, -3, -2, -1, 0, 1, 2, 3, \dots$
+   - Key feature: Integers include positive numbers, negative numbers, and zero, but not fractions or decimals.
+
+### Why We Need Zero: The Power of Place Value
+
+Why did people invent zero? Is it only used to say that there are no apples on the table?
+
+In real life, you can say that there are no apples without using a mathematical symbol. The true mathematical power of zero lies in the place-value system.
+
+**The place-value rule:** Without zero, we cannot distinguish between numbers like $2$, $20$, and $202$.
+
+Consider the number $202$:
+
+- It contains $2$ hundreds ($200$).
+- It contains $0$ tens ($0$).
+- It contains $2$ ones ($2$).
+
+Without the symbol $0$, writing “two hundreds and two ones” could look like $2\ 2$, which is indistinguishable from twenty-two ($22$). Zero acts as a placeholder to show that a column is empty.
+
+### Negative Numbers in Real Life: Measuring Opposite Directions
+
+Negative numbers represent opposite directions or states relative to a starting reference point, $0$.
+
+#### Real-World Examples of Negative Numbers
+
+| Scenario | Positive direction | Negative direction |
+| --- | --- | --- |
+| Height vs. depth | Height above ground level ($+6\text{ m}$ tree) | Depth below ground level ($-6\text{ m}$ ditch) |
+| Money and debt | Balance you own ($+50$ rupees) | Money you owe ($-20$ rupees) |
+| Temperature | Above freezing ($+20^\circ\text{C}$) | Below freezing ($-2^\circ\text{C}$) |
+| Travel and distance | Right/east ($+20\text{ km}$ to Rayakottai) | Left/west ($-25\text{ km}$ to Hosur) |
+
+**Visual diagram note:** Refer to `height_depth_number_line.png` in your study materials. Ground level represents $0\text{ m}$. A tree reaching $6\text{ m}$ above ground has a height of $+6\text{ m}$. A pit dug $6\text{ m}$ below ground has a height of $-6\text{ m}$, or a depth of $6\text{ m}$.
+
+#### The Golden Rule of Direction in Questions
+
+If a question already specifies the direction in words, you do not need a minus sign. If it asks for the standard direction, use the minus sign:
+
+- “What is the depth of the ditch?” $\rightarrow 6$ meters. The word “depth” already implies going downward.
+- “What is the height of the ditch?” $\rightarrow -6$ meters. Height measures upward, so going downward is negative.
+
+### Comparing Integers: The Number Line and Debt Logic
+
+To compare any two integers, place them on a horizontal number line:
+
+- Numbers further to the right are greater.
+- Numbers further to the left are smaller.
+
+$$\longleftarrow\ -5 \quad -4 \quad -3 \quad -2 \quad -1 \quad 0 \quad +1 \quad +2 \quad +3 \quad +4 \quad +5\ \longrightarrow$$
+
+#### Comparing Negative Numbers: The Pocket Money Rule
+
+Which is greater: $-1$ or $-2$?
+
+- Imagine Student A owes the teacher $1$ rupee (balance: $-1$).
+- Student B owes the teacher $2$ rupees (balance: $-2$).
+- If each student receives $5$ rupees, Student A pays back $1$ rupee and has $4$ rupees left. Student B pays back $2$ rupees and has $3$ rupees left.
+
+Therefore, Student A has more money: $-1 > -2$, or equivalently, $-2 < -1$.
+
+**Rule for negative comparisons:** The negative number closer to zero is always greater.
+
+### Adding and Subtracting Integers
+
+Every number system comes with fundamental operations, including addition and subtraction.
+
+#### Adding Integers
+
+1. **Adding two positive integers:** $(+2)+(+3)=+5$
+2. **Adding a positive and a negative integer**
+   - Think of climbing up a ladder ($+$) and climbing down ($-$).
+   - Example: You climb $+2\text{ m}$ up a tree, then climb down $3\text{ m}$ ($-3\text{ m}$). You end up $1\text{ m}$ below ground: $(+2)+(-3)=-1$.
+   - Rule: Find the numerical difference, $3-2=1$, and keep the sign of the number with the greater absolute value. Since $3>2$ and $3$ is negative, the answer is $-1$.
+3. **Adding two negative integers**
+   - Example: You are in a $3\text{ m}$ deep ditch ($-3$) and dig another $4\text{ m}$ deeper ($-4$). You end up $7\text{ m}$ deep: $(-3)+(-4)=-7$.
+   - Rule: Add the numbers, $3+4=7$, and keep the negative sign.
+
+#### Subtracting Integers: The Direction Rule
+
+On a number line:
+
+- Subtraction means moving to the left.
+- A negative sign means reverse your direction.
+
+Subtracting a negative number reverses the leftward movement, causing you to move to the right. This is equivalent to addition:
+
+$$\text{Minus} \times \text{Minus} = \text{Plus} \implies -(-a)=+a$$
+
+#### Worked Subtraction Examples
+
+1. Subtracting a positive number from a larger positive number: $4-2=2$.
+2. Subtracting a larger positive number from a smaller positive number:
+   $$2-4=-2 \quad (\text{start at }2,\text{ move }4\text{ steps left to }-2)$$
+3. Subtracting a negative number from a positive number: $4-(-2)=4+2=6$.
+   - Why? Subtraction tells you to face left, but the negative sign in $(-2)$ turns you around to walk $2$ steps right.
+4. Subtracting a negative number from a negative number: $-2-(-2)=-2+2=0$.
+
+### Part 1 Practice Questions and Worked Answers
+
+#### Question 1: Concept Check
+
+Is $-5$ a natural number, a whole number, or an integer?
+
+- **Answer:** $-5$ is an integer. It is not a natural number (which starts at $1$) or a whole number (which starts at $0$).
+
+#### Question 2: Real-World Application
+
+A submarine is at a depth of $50\text{ m}$ below sea level ($-50\text{ m}$). It dives down another $30\text{ m}$. What is its new position relative to sea level?
+
+- **Solution:**
+  - Initial position: $-50\text{ m}$
+  - Diving deeper: $-30\text{ m}$
+  - New position: $(-50)+(-30)=-80\text{ m}$
+
+  The submarine is at $-80\text{ m}$, or a depth of $80\text{ m}$.
+
+#### Question 3: Integer Evaluation
+
+Calculate $15-(-8)+(-10)$.
+
+- **Solution:**
+  - Step 1: Simplify the double signs: $15-(-8)=15+8=23$.
+  - Step 2: Add the negative number: $23+(-10)=23-10=13$.
+  - **Final answer:** $13$.
+
+*Lecture notes compiled from classroom recordings on Grade 6 Mathematics.*
