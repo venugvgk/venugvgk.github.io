@@ -1,0 +1,516 @@
+---
+title: "From Pascal's Triangle to Calculus: How Newton and Leibniz Got There"
+author: Venu
+date: 2026-11-29
+description: "A historical introduction to how Pascal's triangle, infinite series, Newton, and Leibniz led to calculus."
+---
+
+## The big picture
+
+Calculus was assembled, not invented in one flash: between about 1665 and 1685 Newton and Leibniz joined three older ideas, and about 150 years later mathematicians rebuilt it on firmer ground.
+
+The three older ideas are a table of numbers (Pascal's triangle), a formula that table produces (the binomial theorem), and the habit of adding endless lists of numbers (infinite series). Each is simple on its own. Together they gave a method for two old questions about curves: how steep is the curve at a point, and how much area lies under it?
+
+The road, step by step:
+
+1. Pascal's triangle: a table that counts the ways to choose things.
+2. The binomial theorem: the same numbers expand $(a+b)^n$.
+3. Two problems about curves: slope and area, and why they were stuck.
+4. Infinite series: adding forever and still landing on a number.
+5. Newton's leap: the binomial theorem keeps working for fractions and negative exponents, if you accept endless series.
+6. Newton's and Leibniz's calculus: rules and notation that turn slope and area into routine work.
+7. The crisis and the cure: the idea of a limit, which gives calculus its modern form.
+
+New words are explained the first time they appear. If a step feels fast, work the small examples with a pencil; they are there on purpose.
+
+## Part 1: Pascal's triangle, a table that counts
+
+Pascal's triangle is a triangle of whole numbers in which every number is the sum of the two numbers directly above it, and it tells you how many ways there are to choose things.
+
+**How to build it.** Write 1 at the top. Start and end every new row with 1. Each number in the middle is the sum of the two numbers above it, to its left and right.
+
+```
+               1              Row 0
+             1   1            Row 1
+           1   2   1          Row 2
+         1   3   3   1        Row 3
+       1   4   6   4   1      Row 4
+     1   5  10  10   5   1    Row 5
+   1   6  15  20  15   6   1  Row 6
+```
+
+For example, in Row 5 the number $10$ is $4+6$ from Row 4. Try Row 7 yourself: $1, 7, 21, 35, 35, 21, 7, 1$.
+
+### What the Numbers Mean
+
+Number the entries in each row $0, 1, 2$, and so on from the left. The entry in Row $n$, position $k$ counts the ways to choose $k$ things out of $n$, written $C(n,k)$ and read “$n$ choose $k$”. Row 4, position 2 is 6: from four friends A, B, C, D, the pairs are AB, AC, AD, BC, BD, CD, which is six.
+
+### Why Adding Works
+
+Pick one friend, say D, from a group of $n$. A group of $k$ either includes D (choose the other $k-1$ from the remaining $n-1$) or leaves D out (choose all $k$ from the remaining $n-1$). So $C(n,k)=C(n-1,k-1)+C(n-1,k)$, which is exactly the rule “add the two numbers above”.
+
+### Patterns Worth Noticing
+
+- Each row is the same read left to right and right to left.
+- Row sums are 1, 2, 4, 8, 16, 32, 64: each row's sum is double the one before, so Row $n$ adds to $2^n$.
+- The second diagonal is 1, 2, 3, 4, 5, and the third is 1, 3, 6, 10, 15 (the triangular numbers).
+- Rows 0 to 4 read as powers of 11: 1, 11, 121, 1331, 14641. After that, numbers above 9 start carrying over.
+
+### Who Found It
+
+It is named after Blaise Pascal, but he was not first. The Indian scholar Pingala described a “staircase of Mount Meru” for counting poetic metres roughly 2,200 years ago (the date is uncertain), and Halayudha explained it clearly in the 10th century. Al-Karaji and Omar Khayyam in Persia and Jia Xian and Yang Hui in China studied it between about 1000 and 1300. Pascal's contribution, in his 1654 *Treatise on the Arithmetical Triangle*, was to prove its properties carefully and to use it to solve problems about chance with Fermat, which helped start probability theory.
+
+## Part 2: The Binomial Theorem, the Triangle Becomes Algebra
+
+The binomial theorem says that Row $n$ of Pascal's triangle gives exactly the coefficients you get when you expand $(a+b)^n$.
+
+A *binomial* is an expression with two terms, such as $a+b$ or $1+x$. Expanding powers of it by hand shows the pattern:
+
+- $(a+b)^1=a+b$, with coefficients 1, 1
+- $(a+b)^2=a^2+2ab+b^2$, with coefficients 1, 2, 1
+- $(a+b)^3=a^3+3a^2b+3ab^2+b^3$, with coefficients 1, 3, 3, 1
+
+Those are Rows 1, 2 and 3 of the triangle. You can even see the addition rule inside the multiplication:
+
+$(a+b)(a^2+2ab+b^2)=a^3+2a^2b+ab^2+a^2b+2ab^2+b^3=a^3+3a^2b+3ab^2+b^3$.
+
+The 3 in front of $a^2b$ came from $2+1$, the two numbers above it in the triangle.
+
+### Why the Triangle Appears
+
+To expand $(a+b)^n$, you multiply $n$ brackets and pick either $a$ or $b$ from each one. A term like $a^{n-k}b^k$ appears once for every way of choosing which $k$ of the $n$ brackets give you the $b$. That count is $C(n,k)$, the entry in Row $n$, position $k$.
+
+### The Theorem
+
+Written in full:
+
+$$
+(a+b)^n = C(n,0)\,a^n + C(n,1)\,a^{n-1}b + C(n,2)\,a^{n-2}b^2 + \cdots + C(n,n)\,b^n
+$$
+
+### A Formula for the Entries
+
+You do not need the whole triangle to find one entry. The top is $n$ times $(n-1)$ times $(n-2)$, continuing for $k$ factors, and the bottom is $k!$. As a formula, the entry is
+
+$$
+C(n,k) = \frac{n(n-1)(n-2)\cdots(n-k+1)}{k!}
+$$
+
+Here $k!$ (“$k$ factorial”) means $k\times(k-1)\times\cdots\times2\times1$, so $3!=6$ and $5!=120$. Check it: $C(5,2)=\frac{5\times4}{2\times1}=10$, and $C(7,3)=\frac{7\times6\times5}{3\times2\times1}=35$.
+
+### Two Quick Uses
+
+- $101^3=(100+1)^3=1{,}000{,}000+3(10{,}000)+3(100)+1=1{,}030{,}301$.
+- $1.01^{10}=(1+0.01)^{10}\approx1+10(0.01)+45(0.01)^2+120(0.01)^3=1.10462$. A calculator gives $1.104622\ldots$, so four terms already agree to five decimals. Small numbers raised to higher powers shrink so fast that the later terms barely matter. This idea comes back in Part 4.
+
+### Keep This in Mind for Part 5
+
+For a whole number $n$, the top of the $C(n,k)$ formula contains the factor $(n-n)=0$ once $k$ goes past $n$, so the entries become 0 and the expansion stops. For a number like $\frac{1}{2}$, no factor is ever zero, and the expansion never ends.
+
+## Part 3: Two Problems About Curves
+
+Before calculus, two questions about curves had no general answer: how steep is a curve at one point, and how much area lies under it?
+
+### Problem 1: The Slope of a Curve
+
+A straight line has one slope, rise divided by run, the same everywhere. A curve bends, so its steepness changes from point to point. The same question appears in physics: if a graph shows distance against time, its steepness at an instant is the speed at that instant, like a speedometer reading.
+
+There is a catch. To find a slope you need two points, but you are asking about one. The classic trick is to take a second point close by, find the slope of the line through both, and then slide the second point ever closer.
+
+Take $y=x^2$ at the point $(1,1)$ and a second point at $x=1+h$, where $h$ is a small step. The slope between them is
+
+$$\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h$$
+
+| Step $h$ | Slope between the two points |
+| --- | --- |
+| $1$ | $3$ |
+| $0.1$ | $2.1$ |
+| $0.01$ | $2.01$ |
+| $0.001$ | $2.001$ |
+
+As $h$ shrinks, the slope settles toward $2$. We say the slope of $y=x^2$ at $x=1$ is $2$. The line with that slope that just touches the curve is the *tangent*.
+
+### Problem 2: The Area Under a Curve
+
+Rectangles and triangles are easy. Curved regions are not. Archimedes (about 250 BCE) found the area of a parabola segment by filling it with more and more triangles; he showed it is $\frac{4}{3}$ of the largest triangle that fits inside. By the 1600s, Cavalieri, Fermat, Roberval and Wallis could find areas under $y=x^n$ for many whole-number powers $n$, one clever argument at a time.
+
+Here is the basic idea for $y=x^2$ between $x=0$ and $x=1$. Slice the region into $n$ thin strips, each of width $\frac{1}{n}$, and treat each strip as a rectangle. Adding the rectangle areas gives an estimate that improves as $n$ grows:
+
+| Number of strips $n$ | Estimated area |
+| --- | --- |
+| 10 | 0.385 |
+| 100 | 0.33835 |
+| 1,000 | 0.3338335 |
+
+The estimates settle toward $\frac{1}{3}$.
+
+### What Was Missing
+
+Each curve needed its own trick, and nothing connected slope to area. Notice what the two problems share: both use tiny pieces (a tiny step $h$, tiny strips) and both ask what the answer approaches when the pieces get smaller. Handling “approaches” cleanly is the heart of calculus. The tool that finally made it routine was the infinite series.
+
+## Part 4: Infinite Series, Adding Forever
+
+An infinite series is a sum with no last term, and many of them still add up to a definite number.
+
+### Walking to a Wall
+
+Stand 1 metre from a wall. Walk half the distance, then half of what remains, then half again, forever. The distances are $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{16},\ldots$. After each step the total walked is $\frac{1}{2}$, then $\frac{3}{4}$, then $\frac{7}{8}$, then $\frac{15}{16}$, always closer to 1 but never past it. We write
+
+$$\frac{1}{2}+\frac{1}{4}+\frac{1}{8}+\frac{1}{16}+\cdots=1.$$
+
+The running totals $(\frac{1}{2}, \frac{3}{4}, \frac{7}{8},\ldots)$ are called *partial sums*. If the partial sums home in on one fixed number, the series *converges* to that number. If they do not, the series *diverges*. The series $1+2+3+\cdots$ diverges because the totals grow without limit. The series $1-1+1-1+\cdots$ diverges because the totals flip between 1 and 0. A surprising case is $1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\cdots$, which also diverges even though the terms shrink toward zero.
+
+### The Geometric Series
+
+The most useful series multiplies by the same number each time. Call the first term $a$ and the multiplier $r$:
+
+$$S=a+ar+ar^2+ar^3+\cdots$$
+
+Multiply both sides by $r$: $rS=ar+ar^2+ar^3+\cdots$. Subtract the second line from the first. Everything cancels except $a$, so $S-rS=a$, which gives
+
+$$S = \frac{a}{1-r}, \quad \text{when } -1<r<1$$
+
+With $a=1$ and $r=\frac{1}{2}$, this gives $\frac{1}{1-\frac{1}{2}}=2$, so $1+\frac{1}{2}+\frac{1}{4}+\cdots=2$. Now take $a=1$ and $r=-x$, with $-1<x<1$:
+
+$$\frac{1}{1+x}=1-x+x^2-x^3+x^4-\cdots$$
+
+Remember this one. You can check it by long division, dividing 1 by 1 + x, and it will return in Part 5.
+
+### Why Series Are So Useful
+
+A polynomial such as $1-x+x^2-x^3$ is easy to work with: you can add and multiply it, and you can find the slope and area of each power of $x$. If a complicated curve can be written as an infinite polynomial, you can solve the slope or area problem for each term and then add up the answers. That is Newton's central strategy.
+
+### Series Before Newton
+
+In Kerala, India, Madhava of Sangamagrama (about 1340 to 1425) and later scholars of his school found infinite series for sine, cosine and the arctangent, including
+
+$$\frac{\pi}{4}=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\cdots$$
+
+In Europe the same series was found by James Gregory (1671) and by Leibniz (about 1673), and it is now often called the Madhava–Gregory–Leibniz series. Whether Madhava's results reached Europe is still debated, and there is no firm evidence that they did. The series converges slowly: 10 terms give about 3.04, and 100 terms give about 3.13.
+
+Back in Part 2, the terms of $(1+0.01)^{10}$ shrank so fast that four terms were enough. That is what makes infinite sums practical: when terms shrink quickly, you can stop early and still be close.
+
+## Part 5: Newton's Leap, the Binomial Theorem for Any Exponent
+
+Around 1664 to 1665, while still a student in his early twenties, Isaac Newton discovered that the binomial formula keeps working when the exponent is not a whole number, if you accept an endless series as the answer.
+
+### The Clue
+
+The English mathematician John Wallis was trying to find the area of a quarter circle, which is the region under $y=\sqrt{1-x^2}=(1-x^2)^{1/2}$. He could find areas for whole-number exponents, $(1-x^2)^0$, $(1-x^2)^1$, $(1-x^2)^2$, and tried to guess what a half-number exponent would give. Newton studied this work and saw that the coefficients followed the pattern $\frac{n(n-1)(n-2)\cdots}{k!}$, the same rule from Part 2. The rule makes sense for any number $n$, not only whole numbers.
+
+### The Result
+
+For any exponent $a$, and $-1<x<1$:
+
+$$
+(1+x)^a = 1 + ax + \frac{a(a-1)}{2!}x^2 + \frac{a(a-1)(a-2)}{3!}x^3 + \cdots
+$$
+
+If $a$ is a positive whole number, a factor $(a-a)=0$ eventually appears and the series stops: that is the old binomial theorem. For any other $a$ it never stops, which is why infinite series had to join the story.
+
+### Sanity Check 1: $a=-1$
+
+The coefficients are $-1$, then $\frac{(-1)(-2)}{2}=1$, then $\frac{(-1)(-2)(-3)}{6}=-1$, and so on. The result is $1-x+x^2-x^3+\cdots$, exactly the geometric series from Part 4. The new formula agrees with something we already trust.
+
+### Sanity Check 2: $a=\frac{1}{2}$
+
+The square root gets an expansion:
+
+$$\sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}-\frac{5x^4}{128}+\cdots$$
+
+Square the first three terms and the pieces line up: $(1+\frac{x}{2}-\frac{x^2}{8})^2=1+x+(\frac{x^2}{4}-\frac{x^2}{4})+\cdots=1+x+0\cdot x^2+\cdots$, so squaring the series gives back $1+x$, which is what a square root should do. Newton checked his discovery this way, and by comparing with ordinary square-root arithmetic, rather than proving it. A full proof came much later.
+
+A numerical test: put $x=0.21$, so $\sqrt{1+x}=\sqrt{1.21}=1.1$ exactly.
+
+| Terms used | Result |
+| --- | --- |
+| up to $x^2$ | 1.0994875 |
+| up to $x^3$ | 1.1000663 |
+| up to $x^4$ | 1.0999903 |
+
+Each extra term pulls the answer closer to 1.1.
+
+### Why This Mattered
+
+Roots, reciprocals and other awkward expressions turned into sums of powers of $x$, which are easy to handle. Newton described the result to Leibniz in letters in 1676. The next part shows what he did with it.
+
+## Part 6: Newton's Calculus, the Method of Fluxions
+
+Newton turned the two problems into routines: a rule for slopes that comes straight out of the binomial theorem, and a rule for areas that he applied one term at a time to a series.
+
+### His Picture
+
+Newton thought of a curve as drawn by a moving point. The quantities involved, such as $x$ and $y$, change as time passes. He called a changing quantity a *fluent* (something that flows) and its rate of change a *fluxion*, written with a dot: $\dot{x}$ (“x-dot”) is the speed at which $x$ is changing. Dots are still used for rates of change with respect to time in physics today.
+
+### Step 1: Slopes, Using the Binomial Theorem
+
+Take $y=x^n$ with $n$ a positive whole number. Move $x$ forward by a tiny step $h$ and expand with the binomial theorem:
+
+$$
+(x+h)^n=x^n+n x^{n-1}h+C(n,2)x^{n-2}h^2+C(n,3)x^{n-3}h^3+\cdots
+$$
+
+Subtract $x^n$ to get the change in $y$, then divide by $h$ to get the slope between the two points:
+
+$$\frac{\text{change in }y}{h}=n x^{n-1}+C(n,2)x^{n-2}h+C(n,3)x^{n-3}h^2+\cdots$$
+
+Every leftover term still contains $h$. When $h$ is negligible they vanish, and the slope is $n x^{n-1}$. Check with $n=2$: the slope is $2x$, which is $2$ at $x=1$, matching the table in Part 3. Because the binomial series works for fractional exponents, the same rule gives, for example, a slope of $\frac{1}{2}x^{-1/2}$ for $y=\sqrt{x}$.
+
+### Step 2: Areas, by the Reverse Rule
+
+The area under $y=x^n$ from $0$ to $x$ is $\frac{x^{n+1}}{n+1}$. Check with $n=2$ and $x=1$: the area is $\frac{1}{3}$, matching Part 3. Notice that this is the slope rule run backwards: the slope of $\frac{x^{n+1}}{n+1}$ is $x^n$. Part 8 comes back to why that matters so much.
+
+### Step 3: Combine with Series
+
+Now the plan from Part 4 works. Write a curve as an infinite polynomial, find the area under each power with the rule, and add.
+
+- The curve $y=\frac{1}{1+x}$ equals $1-x+x^2-x^3+\cdots$ (Part 4). Its area from $0$ to $x$ is $x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots$. This is the natural logarithm $\ln(1+x)$, a series Nicholas Mercator published in 1668. With $x=0.5$, ten terms give 0.40543, close to the true $\ln(1.5)=0.40547$.
+- The curve $y=\sqrt{1-x^2}$ is a quarter circle. Newton's binomial series gives $1-\frac{x^2}{2}-\frac{x^4}{8}-\frac{x^6}{16}-\cdots$, so its area is $x-\frac{x^3}{6}-\frac{x^5}{40}-\frac{x^7}{112}-\cdots$. He used series like this to compute $\pi$ to about 15 decimal places.
+
+Curves that had each needed a special trick now all went through one machine.
+
+### What Newton Wrote and When
+
+The main ideas date from 1665 to 1666, when he worked at home during an outbreak of plague that closed Cambridge. He wrote *De Analysi* in 1669 and the *Method of Fluxions* in 1671, but the first was circulated only among friends and the second was not published until 1736, after his death. His great book *Principia* (1687) used geometry in its proofs rather than the new methods.
+
+### The Foggy Spot
+
+In Step 1 we divided by $h$, which requires $h\ne0$, and then threw terms away as if $h=0$. Newton knew this was awkward. He tried explanations about “ultimate ratios” and “vanishing quantities”. Part 10 shows how that unease came back to haunt calculus.
+
+## Part 7: Leibniz's Calculus, Differences, Sums and Better Notation
+
+Gottfried Wilhelm Leibniz reached calculus by a different road from Newton, through differences and sums of number sequences, and he built a notation so well chosen that we still use it.
+
+Leibniz (1646 to 1716) was a German philosopher, diplomat and mathematician. While working in Paris in the 1670s, he was set to study mathematics by Christiaan Huygens. He later said that reading Pascal's work on the circle suggested the idea of a tiny "characteristic triangle" along a curve, whose sides are infinitely small steps.
+
+### Differences and Sums
+
+Start with the square numbers and write the differences between neighbours:
+
+| Squares | 0 | 1 | 4 | 9 | 16 | 25 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Differences |  | 1 | 3 | 5 | 7 | 9 |
+
+Add the differences: $1+3+5+7+9=25$, which is just the last square minus the first ($25-0$). The middle terms cancel out like a telescope folding up. So summing differences returns the original sequence, and taking differences of a sequence undoes a sum. Hold on to this: it is the whole of calculus in miniature.
+
+### The Harmonic Triangle
+
+Huygens challenged Leibniz to add the reciprocals of the triangular numbers: $\frac{1}{1}+\frac{1}{3}+\frac{1}{6}+\frac{1}{10}+\cdots$. To solve it, Leibniz built a triangle of fractions that turns Pascal's idea upside down. In Pascal's triangle each number is the sum of the two above it. In Leibniz's, each number is the sum of the two below it:
+
+```
+                 1/1
+              1/2   1/2
+           1/3   1/6   1/3
+        1/4   1/12  1/12  1/4
+     1/5   1/20  1/30  1/20  1/5
+```
+
+For example, $\frac{1}{6}=\frac{1}{12}+\frac{1}{12}$, and $\frac{1}{2}=\frac{1}{3}+\frac{1}{6}$. Rearranged, the rule says each number is a difference of two others ($\frac{1}{6}=\frac{1}{2}-\frac{1}{3}$), so long sums can collapse like the differences of squares above. In this way, $\frac{1}{n(n+1)}=\frac{1}{n}-\frac{1}{n+1}$, and the series $\frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\frac{1}{3\cdot4}+\cdots$ adds to exactly 1. Doubling it solves Huygens's puzzle: the reciprocals of the triangular numbers add to 2.
+
+### From Sequences to Curves
+
+Now shrink the steps until they are infinitely small. Leibniz wrote $dx$ for a tiny step in $x$ ($d$ for *differentia*, “difference”) and $dy$ for the matching tiny step in $y$.
+
+- The slope of a curve is the ratio of the tiny steps, $\frac{dy}{dx}$.
+- The area under a curve is a sum of thin strips of height $y$ and width $dx$. Leibniz wrote it $\int y\,dx$, with $\int$ an elongated S for *summa*, “sum”. He first used these symbols in manuscripts in autumn 1675.
+
+He then made a set of rules for working with them. One example is the product rule. If $u$ and $v$ each grow by a tiny amount, then
+
+$$(u+du)(v+dv)-uv=u\,dv+v\,du+du\,dv$$
+
+The last term, a tiny step times another tiny step, is far smaller than the others and is dropped, leaving $d(uv)=u\,dv+v\,du$. And the rule for powers matches Newton's: $d(x^n)=n x^{n-1}\,dx$.
+
+### Why the Notation Won
+
+Because $\frac{dy}{dx}$ behaves like a fraction, rules look almost automatic. If $y$ depends on $u$ and $u$ depends on $x$, then $\frac{dy}{dx}=\frac{dy}{du}\times\frac{du}{dx}$, as though $du$ cancelled. Leibniz thought carefully about symbols, believing that a good notation does part of the thinking for you.
+
+### Two Roads, Side by Side
+
+|  | Newton | Leibniz |
+| --- | --- | --- |
+| Main picture | Quantities flowing in time | Sequences, differences and sums |
+| Key tool | Infinite series, especially the binomial series | Notation and rules for differentials |
+| Slope | Fluxion, written $\dot{x}$ | $\frac{dy}{dx}$ |
+| Area | Reverse the slope rule, term by term | $\int y\,dx$ |
+| Main ideas found | 1665 to 1666 | 1675 |
+| First in print | Shorter pieces from 1704; fluxions in 1736 | 1684 (slopes), 1686 (areas) |
+
+## Part 8: Why It Is One Subject, Slope and Area Undo Each Other
+
+The deepest discovery was that finding slopes and finding areas are opposite operations, the way subtraction undoes addition. This is called the fundamental theorem of calculus.
+
+### A Preview Inside Pascal's Triangle
+
+Pascal's addition rule can be turned around: an entry minus one of the two numbers above it gives the other. Sums and differences also work along the diagonals:
+
+- Add the numbers down the diagonal 1, 2, 3, 4. The total, 10, appears in the next diagonal (Row 5, position 2).
+- Take differences in that next diagonal, 1, 3, 6, 10, and you get back 2, 3, 4, because 3 − 1 = 2, 6 − 3 = 3 and 10 − 6 = 4.
+
+Summing one diagonal builds the next. Differencing the next one gives the first back. Leibniz saw the same thing with the squares in Part 7: the sum of differences is the last term minus the first.
+
+### The Continuous Version
+
+Let $A(x)$ be the area under a curve $y$ from the starting line up to the position $x$. Now move $x$ forward by a tiny step $h$. The area grows by a thin strip about $y$ tall and $h$ wide, so
+
+$$\frac{\text{change in }A}{h}\approx y$$
+
+As h shrinks, the approximation becomes exact. The slope of the area function is the height of the curve:
+
+$$\frac{dA}{dx}=y$$
+
+So area-finding undoes slope-finding. That explains the power rules you met in Part 6: the slope of $\frac{x^{n+1}}{n+1}$ is $x^n$, so $\frac{x^{n+1}}{n+1}$ is the area function for $x^n$.
+
+### A Shortcut That Follows
+
+To find the area under $y$ between two positions $a$ and $b$, find any function $F$ whose slope is $y$, then compute $F(b)-F(a)$. This is the same last-minus-first idea as the telescoping squares. In Leibniz's notation:
+
+$$\int_a^b y\,dx=F(b)-F(a), \quad \text{where } \frac{dF}{dx}=y$$
+
+Example: for $y=x^2$, take $F=\frac{x^3}{3}$. The area under the curve from $x=1$ to $x=2$ is $\frac{8}{3}-\frac{1}{3}=\frac{7}{3}$. No strips and no limits of rectangle sums are needed.
+
+### Who Saw It First
+
+Pieces of the idea were known before. Isaac Barrow, Newton's teacher at Cambridge, and James Gregory had geometric versions in the 1660s. What Newton and Leibniz added was a general, step-by-step method for any curve, with notation, rules and (for Newton) series to go with it. Before them, slope and area were two separate puzzles. After them, they were two sides of one subject.
+
+## Part 9: The Quarrel Over Credit
+
+Historians today agree that Newton and Leibniz found calculus independently, Newton first and Leibniz first in print, but a bitter dispute over credit split British and European mathematics for about a century.
+
+### What Happened
+
+1. 1665 to 1666: Newton works out his fluxion methods and series, and tells almost no one.
+2. 1669: Newton's *De Analysi* circulates in manuscript among a few friends in England.
+3. 1675: Leibniz, working alone in Paris, develops his own differentials and the $\int$ symbol.
+4. 1676: Leibniz and Newton exchange letters through the Royal Society's secretary, Henry Oldenburg. Newton describes his binomial series but hides his fluxion method in a coded sentence. On a visit to London, Leibniz is shown some of Newton's papers on series.
+5. 1684 and 1686: Leibniz publishes his differential and integral calculus. These are the first printed accounts of calculus anywhere.
+6. 1699 to 1712: Newton's supporters accuse Leibniz of copying. Leibniz asks the Royal Society to judge, but Newton, its president, appoints the committee. Its report, published in 1713, sides with Newton, and Newton secretly wrote much of it.
+7. 1716: Leibniz dies. Newton lives until 1727.
+
+### What Historians Now Think
+
+Leibniz's own notes from 1675 show his methods developing step by step from his own work on sequences and differences. The papers he saw in London in 1676 were about series, not about the core of the method. Newton's work was earlier, Leibniz's was independent, and the two are different in approach and notation, as the table in Part 7 shows. Both are credited today.
+
+### What It Cost
+
+British mathematicians stayed loyal to Newton's dots and geometric style for about 100 years. Mathematicians on the Continent, including the Bernoulli brothers, Euler, Lagrange and Laplace, used Leibniz's notation and pushed calculus forward quickly. In 1812 three Cambridge students, Charles Babbage, John Herschel and George Peacock, founded the Analytical Society to bring the Leibniz notation to Britain. Babbage joked that the choice was between “d-ism” and “dot-age”.
+
+### The Bigger Lesson
+
+Two people reached the same place because the ground was ready: Pascal's triangle, the binomial theorem, series, Wallis's areas, Barrow's geometry. Ideas that are ripe tend to be found more than once.
+
+## Part 10: The Crisis of Rigor, Can You Divide by Something That Becomes Zero?
+
+Calculus gave right answers from the start, but it rested on "infinitely small" quantities that nobody could define clearly, and in 1734 a bishop said so in print.
+
+### The Logical Hole
+
+Look again at the slope calculation in Part 3. We found the slope between two points was $2+h$. To get 2 we then said “$h$ becomes zero”. But earlier we divided $2h+h^2$ by $h$, which is only allowed if $h$ is *not* zero. So $h$ was treated as nonzero in one line and zero in the next.
+
+Newton called the vanishing steps “moments” and “ultimate ratios”. Leibniz called $dx$ “infinitely small but not zero”. Neither explanation was precise. In *The Analyst* (1734), the philosopher and bishop George Berkeley attacked calculus on exactly this point and mocked the tiny steps as the “ghosts of departed quantities”. As logic, his criticism was fair. The answers were right, but nobody had yet explained why.
+
+### Series Without Brakes
+
+The same carelessness showed up with infinite series. Put $x=1$ into the series $\frac{1}{1+x}=1-x+x^2-x^3+\cdots$ and you get $\frac{1}{2}=1-1+1-1+\cdots$. But the partial sums of that series jump between 1 and 0 forever, so it has no sum. The formula only works for $-1<x<1$, as we noted in Parts 4 and 5. Without a clear rule for when a series converges, some arguments produced nonsense.
+
+### The 1700s: Power Without Foundations
+
+- Brook Taylor (1715) and Colin Maclaurin (1742) generalised Newton's trick. A function represented by its Taylor series near 0 can be written as $f(0)+f'(0)x+\frac{f''(0)x^2}{2!}+\frac{f'''(0)x^3}{3!}+\cdots$, where $f'$, $f''$, $f'''$ are the slope, the slope of the slope, and so on. Apply this to $f(x)=(1+x)^a$ and the $k$th coefficient is $\frac{a(a-1)\cdots(a-k+1)}{k!}$, which is Newton's binomial series. The binomial theorem turns out to be one case of a general rule.
+- Leonhard Euler (1707 to 1783) made the *function* the central object of study. He wrote down series for $e^x$, $\sin x$ and $\cos x$, as well as a great many other results. Some of his arguments would not pass today's standards.
+- Jean le Rond d'Alembert argued in the 1750s that calculus should rest on the idea of a *limit*, a number that a quantity gets as close to as we like.
+- Joseph-Louis Lagrange (1797) tried to rebuild calculus using only power series, with no infinitesimals. It did not work for all functions, but he gave us the $f'(x)$ notation for slope.
+
+By 1800, calculus could solve problems about planets, tides, heat and vibrating strings, yet its foundation was still open to Berkeley's objection.
+
+## Part 11: Calculus in Its Modern Form, the Limit
+
+In the 1800s, Cauchy, Weierstrass, Riemann and others replaced vague "infinitely small" quantities with the precise idea of a limit, and that is the calculus taught in schools today.
+
+### The Limit
+
+In 1821, Augustin-Louis Cauchy defined a limit in words: a quantity has a limit if it gets as close to a fixed value as we like and stays that close. Karl Weierstrass and others in the 1850s and 1860s turned this into a precise statement, often called the $\varepsilon$–$\delta$ definition (epsilon–delta). It works like a challenge game. Someone names how close to the target $L$ you must get (the tolerance, $\varepsilon$). You must answer with how close to the input $a$ you must stay ($\delta$).
+
+$$\lim_{x\to a}f(x)=L \quad \text{means: for every }\varepsilon>0\text{ there is }\delta>0\text{ such that }0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$$
+
+Example: for $f(h)=2+h$, the limit as $h$ goes to 0 is 2. If someone demands an answer within $\varepsilon$ of 2, you reply $\delta=\varepsilon$, because whenever $0<|h|<\varepsilon$ we have $|(2+h)-2|=|h|<\varepsilon$. Notice the condition $0<|h|$. The limit never asks what happens at $h=0$, only what happens near it. That answers Berkeley: we never divide by zero, and we never need $h$ to be “infinitely small”.
+
+### The Derivative
+
+The slope at $x$ is now defined as a limit:
+
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$
+
+The computation is the one Newton did with the binomial theorem. What changed is the meaning of the last step: the leftover terms containing $h$ do not vanish by magic, they have limit 0.
+
+### The Integral
+
+Bernhard Riemann (1854, published 1867) defined the area under a curve as the limit of sums of thin rectangles as the strips get narrower, exactly the idea behind the table in Part 3. Henri Lebesgue (1902) extended it to much wilder functions. The symbols $\int$ and $dx$ survive from Leibniz.
+
+### Series
+
+A series is now defined by its partial sums: it converges to $S$ if the partial sums have limit $S$. Tests for convergence were developed, and Niels Henrik Abel gave a complete proof of Newton's binomial series in 1826. The fundamental theorem of Part 8 became a proved theorem, with conditions, instead of a pattern.
+
+### Then and Now
+
+| Idea | Newton and Leibniz era (1665 to 1700s) | Modern form (1800s onward) |
+| --- | --- | --- |
+| Slope | Ratio of vanishing or infinitely small steps | Limit of $\frac{f(x+h)-f(x)}{h}$ |
+| Area | Sum of infinitely many infinitely thin strips | Limit of sums of rectangles (Riemann) |
+| Infinite series | Add every term, with no test | Limit of the partial sums, with tests for convergence |
+| Foundation | Infinitesimals and "ultimate ratios" | The ε–δ limit |
+| Notation in use today | Leibniz's $\frac{dy}{dx}$ and $\int$, Newton's dot for time, Lagrange's $f'$ | The same symbols, with new definitions behind them |
+
+### One More Twist
+
+In the 1960s, Abraham Robinson showed with mathematical logic that infinitesimals can be made completely rigorous after all. This “non-standard analysis” is a different but valid foundation, closer to Leibniz's original picture. It is not what most courses use, but it shows that his instinct was not nonsense.
+
+### The Order Flipped
+
+Historically the order was series first, slopes and areas second, limits last. A modern course runs almost the reverse: limits, then derivatives, then integrals, then series. The derivative of $x^n$ you will compute in class still starts by expanding $(x+h)^n$ with the binomial theorem, the same step Newton took more than 350 years ago.
+
+## Timeline: How Each Idea Fed the Next
+
+Each step below handed the next one a tool it needed: a table, then a formula, then series, then slope and area rules, then a firm foundation.
+
+| Date | Who | What they did | What it gave calculus |
+| --- | --- | --- | --- |
+| About 200 BCE (uncertain) | Pingala, India | Described a staircase table of counts for poetic metres | The table of coefficients |
+| About 250 BCE | Archimedes | Found the area of a parabola segment using triangles | A method for exact curved areas |
+| About 1000 to 1300 | Al-Karaji, Khayyam, Jia Xian, Yang Hui | Studied the triangle and expansions of $(a+b)^n$ for whole $n$ | The binomial theorem for whole exponents |
+| About 1340 to 1425 | Madhava and the Kerala school | Found series for sine, cosine, arctangent and $\pi$ | Infinite series as a working tool |
+| 1654 (printed 1665) | Pascal | Treated the triangle and counting systematically, with proofs | The link between the triangle and $C(n,k)$ |
+| 1656 | Wallis | Found areas under curves by spotting patterns | The clue Newton followed |
+| 1665 to 1666 | Newton | Binomial series, slopes via the binomial theorem, term-by-term areas | Calculus built on series |
+| 1668 | Mercator | Published the series for the logarithm | Proof that area can be found through series |
+| 1675 | Leibniz | Introduced $dx$, $dy$ and $\int$ | Notation and rules for differentials |
+| 1684 and 1686 | Leibniz | Published differential and integral calculus | Calculus becomes public |
+| 1687 | Newton | *Principia*: laws of motion and gravity, argued with geometry and "first and last ratios" | Calculus-style thinking applied to the heavens |
+| 1715 and 1742 | Taylor and Maclaurin | Series for any well-behaved function | The binomial series becomes a special case |
+| 1734 | Berkeley | *The Analyst*, an attack on infinitesimals | Pressure to fix the foundations |
+| 1748 | Euler | *Introduction to the Analysis of the Infinite* | Functions placed at the centre |
+| 1821 | Cauchy | Defined limits, continuity, derivative and integral through limits | The limit-based foundation |
+| 1850s to 1860s | Weierstrass and Riemann | The $\varepsilon$–$\delta$ definition and the integral as a limit of sums | Today's definitions |
+| 1960s | Robinson | Non-standard analysis | Infinitesimals made rigorous |
+
+## Check Yourself
+
+Try these in order; each uses an idea from one of the parts above. Answers follow the questions.
+
+1. Build Row 8 of Pascal's triangle from Row 7 $(1, 7, 21, 35, 35, 21, 7, 1)$.
+2. Expand $(x+2)^4$ using Row 4 of the triangle.
+3. Use the first three terms of the binomial expansion to estimate $1.02^5$.
+4. Use Newton's formula with $a=-2$ to write the first four terms of $(1+x)^{-2}$.
+5. Use the geometric series formula to find $3+1+\frac{1}{3}+\frac{1}{9}+\cdots$.
+6. Find the slope of $y=x^3$ at $x=2$ by expanding $(2+h)^3$, subtracting 8, dividing by $h$ and letting $h$ shrink.
+7. Use the area rule (the area under $x^n$ from 0 to $x$ is $\frac{x^{n+1}}{n+1}$) to find the area under $y=x^3$ from $x=0$ to $x=2$.
+8. In one or two sentences, explain what was wrong with the original "let h become zero" argument for slopes, and how the limit fixes it.
+
+### Answers
+
+1. $1, 8, 28, 56, 70, 56, 28, 8, 1$. Each middle entry is the sum of the two above it, such as $7+21=28$.
+2. $x^4+4x^3(2)+6x^2(4)+4x(8)+16=x^4+8x^3+24x^2+32x+16$.
+3. $1.02^5=(1+0.02)^5\approx1+5(0.02)+10(0.02)^2=1+0.1+0.004=1.104$. The true value is $1.10408\ldots$, so three terms are already close.
+4. $1-2x+3x^2-4x^3$, because the coefficients are $1$, $-2$, $\frac{(-2)(-3)}{2}=3$, and $\frac{(-2)(-3)(-4)}{6}=-4$.
+5. Here $a=3$ and $r=\frac{1}{3}$, so the sum is $\frac{3}{1-\frac{1}{3}}=4.5$.
+6. $(2+h)^3=8+12h+6h^2+h^3$. Subtract 8 and divide by $h$ to get $12+6h+h^2$. As $h$ shrinks this approaches 12. The rule $3x^2$ also gives 12 at $x=2$.
+7. The area is $\frac{x^4}{4}$ evaluated at $x=2$, which is $\frac{16}{4}=4$.
+8. The old argument divided by $h$, which needs $h\ne0$, and then set $h=0$ to drop terms, so $h$ was both nonzero and zero. The limit only asks what the quotient gets close to when $h$ is near 0 but never equal to 0, so there is no division by zero and no need for infinitely small numbers.
