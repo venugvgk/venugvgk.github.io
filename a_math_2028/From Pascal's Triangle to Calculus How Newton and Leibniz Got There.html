@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Venu">
+<meta name="dcterms.date" content="2026-11-29">
+<meta name="description" content="A historical introduction to how Pascal’s triangle, infinite series, Newton, and Leibniz led to calculus.">
+
+<title>From Pascal’s Triangle to Calculus: How Newton and Leibniz Got There – Venu GVGK Raju</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-32ddb187383e0234c58c382a13a25c6c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="From Pascal’s Triangle to Calculus: How Newton and Leibniz Got There – Venu GVGK Raju">
+<meta property="og:description" content="A historical introduction to how Pascal’s triangle, infinite series, Newton, and Leibniz led to calculus.">
+<meta property="og:site_name" content="Venu GVGK Raju">
+<meta name="twitter:title" content="From Pascal’s Triangle to Calculus: How Newton and Leibniz Got There – Venu GVGK Raju">
+<meta name="twitter:description" content="A historical introduction to how Pascal’s triangle, infinite series, Newton, and Leibniz led to calculus.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Venu GVGK Raju</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Curriculum Vitae</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../blog/index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../books/index.html"> 
+<span class="menu-text">Books</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../education/index.html"> 
+<span class="menu-text">On Education</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cs_2026/index.html"> 
+<span class="menu-text">CS 2026</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../a_math_2028/index.html"> 
+<span class="menu-text">A Level Math</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../grade_6_math_2026/index.html"> 
+<span class="menu-text">Grade 6 Math</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../eco_2028/index.html"> 
+<span class="menu-text">A level Economics</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-big-picture" id="toc-the-big-picture" class="nav-link active" data-scroll-target="#the-big-picture">The big picture</a></li>
+  <li><a href="#part-1-pascals-triangle-a-table-that-counts" id="toc-part-1-pascals-triangle-a-table-that-counts" class="nav-link" data-scroll-target="#part-1-pascals-triangle-a-table-that-counts">Part 1: Pascal’s triangle, a table that counts</a>
+  <ul class="collapse">
+  <li><a href="#what-the-numbers-mean" id="toc-what-the-numbers-mean" class="nav-link" data-scroll-target="#what-the-numbers-mean">What the Numbers Mean</a></li>
+  <li><a href="#why-adding-works" id="toc-why-adding-works" class="nav-link" data-scroll-target="#why-adding-works">Why Adding Works</a></li>
+  <li><a href="#patterns-worth-noticing" id="toc-patterns-worth-noticing" class="nav-link" data-scroll-target="#patterns-worth-noticing">Patterns Worth Noticing</a></li>
+  <li><a href="#who-found-it" id="toc-who-found-it" class="nav-link" data-scroll-target="#who-found-it">Who Found It</a></li>
+  </ul></li>
+  <li><a href="#part-2-the-binomial-theorem-the-triangle-becomes-algebra" id="toc-part-2-the-binomial-theorem-the-triangle-becomes-algebra" class="nav-link" data-scroll-target="#part-2-the-binomial-theorem-the-triangle-becomes-algebra">Part 2: The Binomial Theorem, the Triangle Becomes Algebra</a>
+  <ul class="collapse">
+  <li><a href="#why-the-triangle-appears" id="toc-why-the-triangle-appears" class="nav-link" data-scroll-target="#why-the-triangle-appears">Why the Triangle Appears</a></li>
+  <li><a href="#the-theorem" id="toc-the-theorem" class="nav-link" data-scroll-target="#the-theorem">The Theorem</a></li>
+  <li><a href="#a-formula-for-the-entries" id="toc-a-formula-for-the-entries" class="nav-link" data-scroll-target="#a-formula-for-the-entries">A Formula for the Entries</a></li>
+  <li><a href="#two-quick-uses" id="toc-two-quick-uses" class="nav-link" data-scroll-target="#two-quick-uses">Two Quick Uses</a></li>
+  <li><a href="#keep-this-in-mind-for-part-5" id="toc-keep-this-in-mind-for-part-5" class="nav-link" data-scroll-target="#keep-this-in-mind-for-part-5">Keep This in Mind for Part 5</a></li>
+  </ul></li>
+  <li><a href="#part-3-two-problems-about-curves" id="toc-part-3-two-problems-about-curves" class="nav-link" data-scroll-target="#part-3-two-problems-about-curves">Part 3: Two Problems About Curves</a>
+  <ul class="collapse">
+  <li><a href="#problem-1-the-slope-of-a-curve" id="toc-problem-1-the-slope-of-a-curve" class="nav-link" data-scroll-target="#problem-1-the-slope-of-a-curve">Problem 1: The Slope of a Curve</a></li>
+  <li><a href="#problem-2-the-area-under-a-curve" id="toc-problem-2-the-area-under-a-curve" class="nav-link" data-scroll-target="#problem-2-the-area-under-a-curve">Problem 2: The Area Under a Curve</a></li>
+  <li><a href="#what-was-missing" id="toc-what-was-missing" class="nav-link" data-scroll-target="#what-was-missing">What Was Missing</a></li>
+  </ul></li>
+  <li><a href="#part-4-infinite-series-adding-forever" id="toc-part-4-infinite-series-adding-forever" class="nav-link" data-scroll-target="#part-4-infinite-series-adding-forever">Part 4: Infinite Series, Adding Forever</a>
+  <ul class="collapse">
+  <li><a href="#walking-to-a-wall" id="toc-walking-to-a-wall" class="nav-link" data-scroll-target="#walking-to-a-wall">Walking to a Wall</a></li>
+  <li><a href="#the-geometric-series" id="toc-the-geometric-series" class="nav-link" data-scroll-target="#the-geometric-series">The Geometric Series</a></li>
+  <li><a href="#why-series-are-so-useful" id="toc-why-series-are-so-useful" class="nav-link" data-scroll-target="#why-series-are-so-useful">Why Series Are So Useful</a></li>
+  <li><a href="#series-before-newton" id="toc-series-before-newton" class="nav-link" data-scroll-target="#series-before-newton">Series Before Newton</a></li>
+  </ul></li>
+  <li><a href="#part-5-newtons-leap-the-binomial-theorem-for-any-exponent" id="toc-part-5-newtons-leap-the-binomial-theorem-for-any-exponent" class="nav-link" data-scroll-target="#part-5-newtons-leap-the-binomial-theorem-for-any-exponent">Part 5: Newton’s Leap, the Binomial Theorem for Any Exponent</a>
+  <ul class="collapse">
+  <li><a href="#the-clue" id="toc-the-clue" class="nav-link" data-scroll-target="#the-clue">The Clue</a></li>
+  <li><a href="#the-result" id="toc-the-result" class="nav-link" data-scroll-target="#the-result">The Result</a></li>
+  <li><a href="#sanity-check-1-a-1" id="toc-sanity-check-1-a-1" class="nav-link" data-scroll-target="#sanity-check-1-a-1">Sanity Check 1: <span class="math inline">\(a=-1\)</span></a></li>
+  <li><a href="#sanity-check-2-afrac12" id="toc-sanity-check-2-afrac12" class="nav-link" data-scroll-target="#sanity-check-2-afrac12">Sanity Check 2: <span class="math inline">\(a=\frac{1}{2}\)</span></a></li>
+  <li><a href="#why-this-mattered" id="toc-why-this-mattered" class="nav-link" data-scroll-target="#why-this-mattered">Why This Mattered</a></li>
+  </ul></li>
+  <li><a href="#part-6-newtons-calculus-the-method-of-fluxions" id="toc-part-6-newtons-calculus-the-method-of-fluxions" class="nav-link" data-scroll-target="#part-6-newtons-calculus-the-method-of-fluxions">Part 6: Newton’s Calculus, the Method of Fluxions</a>
+  <ul class="collapse">
+  <li><a href="#his-picture" id="toc-his-picture" class="nav-link" data-scroll-target="#his-picture">His Picture</a></li>
+  <li><a href="#step-1-slopes-using-the-binomial-theorem" id="toc-step-1-slopes-using-the-binomial-theorem" class="nav-link" data-scroll-target="#step-1-slopes-using-the-binomial-theorem">Step 1: Slopes, Using the Binomial Theorem</a></li>
+  <li><a href="#step-2-areas-by-the-reverse-rule" id="toc-step-2-areas-by-the-reverse-rule" class="nav-link" data-scroll-target="#step-2-areas-by-the-reverse-rule">Step 2: Areas, by the Reverse Rule</a></li>
+  <li><a href="#step-3-combine-with-series" id="toc-step-3-combine-with-series" class="nav-link" data-scroll-target="#step-3-combine-with-series">Step 3: Combine with Series</a></li>
+  <li><a href="#what-newton-wrote-and-when" id="toc-what-newton-wrote-and-when" class="nav-link" data-scroll-target="#what-newton-wrote-and-when">What Newton Wrote and When</a></li>
+  <li><a href="#the-foggy-spot" id="toc-the-foggy-spot" class="nav-link" data-scroll-target="#the-foggy-spot">The Foggy Spot</a></li>
+  </ul></li>
+  <li><a href="#part-7-leibnizs-calculus-differences-sums-and-better-notation" id="toc-part-7-leibnizs-calculus-differences-sums-and-better-notation" class="nav-link" data-scroll-target="#part-7-leibnizs-calculus-differences-sums-and-better-notation">Part 7: Leibniz’s Calculus, Differences, Sums and Better Notation</a>
+  <ul class="collapse">
+  <li><a href="#differences-and-sums" id="toc-differences-and-sums" class="nav-link" data-scroll-target="#differences-and-sums">Differences and Sums</a></li>
+  <li><a href="#the-harmonic-triangle" id="toc-the-harmonic-triangle" class="nav-link" data-scroll-target="#the-harmonic-triangle">The Harmonic Triangle</a></li>
+  <li><a href="#from-sequences-to-curves" id="toc-from-sequences-to-curves" class="nav-link" data-scroll-target="#from-sequences-to-curves">From Sequences to Curves</a></li>
+  <li><a href="#why-the-notation-won" id="toc-why-the-notation-won" class="nav-link" data-scroll-target="#why-the-notation-won">Why the Notation Won</a></li>
+  <li><a href="#two-roads-side-by-side" id="toc-two-roads-side-by-side" class="nav-link" data-scroll-target="#two-roads-side-by-side">Two Roads, Side by Side</a></li>
+  </ul></li>
+  <li><a href="#part-8-why-it-is-one-subject-slope-and-area-undo-each-other" id="toc-part-8-why-it-is-one-subject-slope-and-area-undo-each-other" class="nav-link" data-scroll-target="#part-8-why-it-is-one-subject-slope-and-area-undo-each-other">Part 8: Why It Is One Subject, Slope and Area Undo Each Other</a>
+  <ul class="collapse">
+  <li><a href="#a-preview-inside-pascals-triangle" id="toc-a-preview-inside-pascals-triangle" class="nav-link" data-scroll-target="#a-preview-inside-pascals-triangle">A Preview Inside Pascal’s Triangle</a></li>
+  <li><a href="#the-continuous-version" id="toc-the-continuous-version" class="nav-link" data-scroll-target="#the-continuous-version">The Continuous Version</a></li>
+  <li><a href="#a-shortcut-that-follows" id="toc-a-shortcut-that-follows" class="nav-link" data-scroll-target="#a-shortcut-that-follows">A Shortcut That Follows</a></li>
+  <li><a href="#who-saw-it-first" id="toc-who-saw-it-first" class="nav-link" data-scroll-target="#who-saw-it-first">Who Saw It First</a></li>
+  </ul></li>
+  <li><a href="#part-9-the-quarrel-over-credit" id="toc-part-9-the-quarrel-over-credit" class="nav-link" data-scroll-target="#part-9-the-quarrel-over-credit">Part 9: The Quarrel Over Credit</a>
+  <ul class="collapse">
+  <li><a href="#what-happened" id="toc-what-happened" class="nav-link" data-scroll-target="#what-happened">What Happened</a></li>
+  <li><a href="#what-historians-now-think" id="toc-what-historians-now-think" class="nav-link" data-scroll-target="#what-historians-now-think">What Historians Now Think</a></li>
+  <li><a href="#what-it-cost" id="toc-what-it-cost" class="nav-link" data-scroll-target="#what-it-cost">What It Cost</a></li>
+  <li><a href="#the-bigger-lesson" id="toc-the-bigger-lesson" class="nav-link" data-scroll-target="#the-bigger-lesson">The Bigger Lesson</a></li>
+  </ul></li>
+  <li><a href="#part-10-the-crisis-of-rigor-can-you-divide-by-something-that-becomes-zero" id="toc-part-10-the-crisis-of-rigor-can-you-divide-by-something-that-becomes-zero" class="nav-link" data-scroll-target="#part-10-the-crisis-of-rigor-can-you-divide-by-something-that-becomes-zero">Part 10: The Crisis of Rigor, Can You Divide by Something That Becomes Zero?</a>
+  <ul class="collapse">
+  <li><a href="#the-logical-hole" id="toc-the-logical-hole" class="nav-link" data-scroll-target="#the-logical-hole">The Logical Hole</a></li>
+  <li><a href="#series-without-brakes" id="toc-series-without-brakes" class="nav-link" data-scroll-target="#series-without-brakes">Series Without Brakes</a></li>
+  <li><a href="#the-1700s-power-without-foundations" id="toc-the-1700s-power-without-foundations" class="nav-link" data-scroll-target="#the-1700s-power-without-foundations">The 1700s: Power Without Foundations</a></li>
+  </ul></li>
+  <li><a href="#part-11-calculus-in-its-modern-form-the-limit" id="toc-part-11-calculus-in-its-modern-form-the-limit" class="nav-link" data-scroll-target="#part-11-calculus-in-its-modern-form-the-limit">Part 11: Calculus in Its Modern Form, the Limit</a>
+  <ul class="collapse">
+  <li><a href="#the-limit" id="toc-the-limit" class="nav-link" data-scroll-target="#the-limit">The Limit</a></li>
+  <li><a href="#the-derivative" id="toc-the-derivative" class="nav-link" data-scroll-target="#the-derivative">The Derivative</a></li>
+  <li><a href="#the-integral" id="toc-the-integral" class="nav-link" data-scroll-target="#the-integral">The Integral</a></li>
+  <li><a href="#series" id="toc-series" class="nav-link" data-scroll-target="#series">Series</a></li>
+  <li><a href="#then-and-now" id="toc-then-and-now" class="nav-link" data-scroll-target="#then-and-now">Then and Now</a></li>
+  <li><a href="#one-more-twist" id="toc-one-more-twist" class="nav-link" data-scroll-target="#one-more-twist">One More Twist</a></li>
+  <li><a href="#the-order-flipped" id="toc-the-order-flipped" class="nav-link" data-scroll-target="#the-order-flipped">The Order Flipped</a></li>
+  </ul></li>
+  <li><a href="#timeline-how-each-idea-fed-the-next" id="toc-timeline-how-each-idea-fed-the-next" class="nav-link" data-scroll-target="#timeline-how-each-idea-fed-the-next">Timeline: How Each Idea Fed the Next</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check Yourself</a>
+  <ul class="collapse">
+  <li><a href="#answers" id="toc-answers" class="nav-link" data-scroll-target="#answers">Answers</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">From Pascal’s Triangle to Calculus: How Newton and Leibniz Got There</h1>
+</div>
+
+<div>
+  <div class="description">
+    A historical introduction to how Pascal’s triangle, infinite series, Newton, and Leibniz led to calculus.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Venu </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 29, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-big-picture" class="level2">
+<h2 class="anchored" data-anchor-id="the-big-picture">The big picture</h2>
+<p>Calculus was assembled, not invented in one flash: between about 1665 and 1685 Newton and Leibniz joined three older ideas, and about 150 years later mathematicians rebuilt it on firmer ground.</p>
+<p>The three older ideas are a table of numbers (Pascal’s triangle), a formula that table produces (the binomial theorem), and the habit of adding endless lists of numbers (infinite series). Each is simple on its own. Together they gave a method for two old questions about curves: how steep is the curve at a point, and how much area lies under it?</p>
+<p>The road, step by step:</p>
+<ol type="1">
+<li>Pascal’s triangle: a table that counts the ways to choose things.</li>
+<li>The binomial theorem: the same numbers expand <span class="math inline">\((a+b)^n\)</span>.</li>
+<li>Two problems about curves: slope and area, and why they were stuck.</li>
+<li>Infinite series: adding forever and still landing on a number.</li>
+<li>Newton’s leap: the binomial theorem keeps working for fractions and negative exponents, if you accept endless series.</li>
+<li>Newton’s and Leibniz’s calculus: rules and notation that turn slope and area into routine work.</li>
+<li>The crisis and the cure: the idea of a limit, which gives calculus its modern form.</li>
+</ol>
+<p>New words are explained the first time they appear. If a step feels fast, work the small examples with a pencil; they are there on purpose.</p>
+</section>
+<section id="part-1-pascals-triangle-a-table-that-counts" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-pascals-triangle-a-table-that-counts">Part 1: Pascal’s triangle, a table that counts</h2>
+<p>Pascal’s triangle is a triangle of whole numbers in which every number is the sum of the two numbers directly above it, and it tells you how many ways there are to choose things.</p>
+<p><strong>How to build it.</strong> Write 1 at the top. Start and end every new row with 1. Each number in the middle is the sum of the two numbers above it, to its left and right.</p>
+<pre><code>               1              Row 0
+             1   1            Row 1
+           1   2   1          Row 2
+         1   3   3   1        Row 3
+       1   4   6   4   1      Row 4
+     1   5  10  10   5   1    Row 5
+   1   6  15  20  15   6   1  Row 6</code></pre>
+<p>For example, in Row 5 the number <span class="math inline">\(10\)</span> is <span class="math inline">\(4+6\)</span> from Row 4. Try Row 7 yourself: <span class="math inline">\(1, 7, 21, 35, 35, 21, 7, 1\)</span>.</p>
+<section id="what-the-numbers-mean" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-numbers-mean">What the Numbers Mean</h3>
+<p>Number the entries in each row <span class="math inline">\(0, 1, 2\)</span>, and so on from the left. The entry in Row <span class="math inline">\(n\)</span>, position <span class="math inline">\(k\)</span> counts the ways to choose <span class="math inline">\(k\)</span> things out of <span class="math inline">\(n\)</span>, written <span class="math inline">\(C(n,k)\)</span> and read “<span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span>”. Row 4, position 2 is 6: from four friends A, B, C, D, the pairs are AB, AC, AD, BC, BD, CD, which is six.</p>
+</section>
+<section id="why-adding-works" class="level3">
+<h3 class="anchored" data-anchor-id="why-adding-works">Why Adding Works</h3>
+<p>Pick one friend, say D, from a group of <span class="math inline">\(n\)</span>. A group of <span class="math inline">\(k\)</span> either includes D (choose the other <span class="math inline">\(k-1\)</span> from the remaining <span class="math inline">\(n-1\)</span>) or leaves D out (choose all <span class="math inline">\(k\)</span> from the remaining <span class="math inline">\(n-1\)</span>). So <span class="math inline">\(C(n,k)=C(n-1,k-1)+C(n-1,k)\)</span>, which is exactly the rule “add the two numbers above”.</p>
+</section>
+<section id="patterns-worth-noticing" class="level3">
+<h3 class="anchored" data-anchor-id="patterns-worth-noticing">Patterns Worth Noticing</h3>
+<ul>
+<li>Each row is the same read left to right and right to left.</li>
+<li>Row sums are 1, 2, 4, 8, 16, 32, 64: each row’s sum is double the one before, so Row <span class="math inline">\(n\)</span> adds to <span class="math inline">\(2^n\)</span>.</li>
+<li>The second diagonal is 1, 2, 3, 4, 5, and the third is 1, 3, 6, 10, 15 (the triangular numbers).</li>
+<li>Rows 0 to 4 read as powers of 11: 1, 11, 121, 1331, 14641. After that, numbers above 9 start carrying over.</li>
+</ul>
+</section>
+<section id="who-found-it" class="level3">
+<h3 class="anchored" data-anchor-id="who-found-it">Who Found It</h3>
+<p>It is named after Blaise Pascal, but he was not first. The Indian scholar Pingala described a “staircase of Mount Meru” for counting poetic metres roughly 2,200 years ago (the date is uncertain), and Halayudha explained it clearly in the 10th century. Al-Karaji and Omar Khayyam in Persia and Jia Xian and Yang Hui in China studied it between about 1000 and 1300. Pascal’s contribution, in his 1654 <em>Treatise on the Arithmetical Triangle</em>, was to prove its properties carefully and to use it to solve problems about chance with Fermat, which helped start probability theory.</p>
+</section>
+</section>
+<section id="part-2-the-binomial-theorem-the-triangle-becomes-algebra" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-the-binomial-theorem-the-triangle-becomes-algebra">Part 2: The Binomial Theorem, the Triangle Becomes Algebra</h2>
+<p>The binomial theorem says that Row <span class="math inline">\(n\)</span> of Pascal’s triangle gives exactly the coefficients you get when you expand <span class="math inline">\((a+b)^n\)</span>.</p>
+<p>A <em>binomial</em> is an expression with two terms, such as <span class="math inline">\(a+b\)</span> or <span class="math inline">\(1+x\)</span>. Expanding powers of it by hand shows the pattern:</p>
+<ul>
+<li><span class="math inline">\((a+b)^1=a+b\)</span>, with coefficients 1, 1</li>
+<li><span class="math inline">\((a+b)^2=a^2+2ab+b^2\)</span>, with coefficients 1, 2, 1</li>
+<li><span class="math inline">\((a+b)^3=a^3+3a^2b+3ab^2+b^3\)</span>, with coefficients 1, 3, 3, 1</li>
+</ul>
+<p>Those are Rows 1, 2 and 3 of the triangle. You can even see the addition rule inside the multiplication:</p>
+<p><span class="math inline">\((a+b)(a^2+2ab+b^2)=a^3+2a^2b+ab^2+a^2b+2ab^2+b^3=a^3+3a^2b+3ab^2+b^3\)</span>.</p>
+<p>The 3 in front of <span class="math inline">\(a^2b\)</span> came from <span class="math inline">\(2+1\)</span>, the two numbers above it in the triangle.</p>
+<section id="why-the-triangle-appears" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-triangle-appears">Why the Triangle Appears</h3>
+<p>To expand <span class="math inline">\((a+b)^n\)</span>, you multiply <span class="math inline">\(n\)</span> brackets and pick either <span class="math inline">\(a\)</span> or <span class="math inline">\(b\)</span> from each one. A term like <span class="math inline">\(a^{n-k}b^k\)</span> appears once for every way of choosing which <span class="math inline">\(k\)</span> of the <span class="math inline">\(n\)</span> brackets give you the <span class="math inline">\(b\)</span>. That count is <span class="math inline">\(C(n,k)\)</span>, the entry in Row <span class="math inline">\(n\)</span>, position <span class="math inline">\(k\)</span>.</p>
+</section>
+<section id="the-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-theorem">The Theorem</h3>
+<p>Written in full:</p>
+<p><span class="math display">\[
+(a+b)^n = C(n,0)\,a^n + C(n,1)\,a^{n-1}b + C(n,2)\,a^{n-2}b^2 + \cdots + C(n,n)\,b^n
+\]</span></p>
+</section>
+<section id="a-formula-for-the-entries" class="level3">
+<h3 class="anchored" data-anchor-id="a-formula-for-the-entries">A Formula for the Entries</h3>
+<p>You do not need the whole triangle to find one entry. The top is <span class="math inline">\(n\)</span> times <span class="math inline">\((n-1)\)</span> times <span class="math inline">\((n-2)\)</span>, continuing for <span class="math inline">\(k\)</span> factors, and the bottom is <span class="math inline">\(k!\)</span>. As a formula, the entry is</p>
+<p><span class="math display">\[
+C(n,k) = \frac{n(n-1)(n-2)\cdots(n-k+1)}{k!}
+\]</span></p>
+<p>Here <span class="math inline">\(k!\)</span> (“<span class="math inline">\(k\)</span> factorial”) means <span class="math inline">\(k\times(k-1)\times\cdots\times2\times1\)</span>, so <span class="math inline">\(3!=6\)</span> and <span class="math inline">\(5!=120\)</span>. Check it: <span class="math inline">\(C(5,2)=\frac{5\times4}{2\times1}=10\)</span>, and <span class="math inline">\(C(7,3)=\frac{7\times6\times5}{3\times2\times1}=35\)</span>.</p>
+</section>
+<section id="two-quick-uses" class="level3">
+<h3 class="anchored" data-anchor-id="two-quick-uses">Two Quick Uses</h3>
+<ul>
+<li><span class="math inline">\(101^3=(100+1)^3=1{,}000{,}000+3(10{,}000)+3(100)+1=1{,}030{,}301\)</span>.</li>
+<li><span class="math inline">\(1.01^{10}=(1+0.01)^{10}\approx1+10(0.01)+45(0.01)^2+120(0.01)^3=1.10462\)</span>. A calculator gives <span class="math inline">\(1.104622\ldots\)</span>, so four terms already agree to five decimals. Small numbers raised to higher powers shrink so fast that the later terms barely matter. This idea comes back in Part 4.</li>
+</ul>
+</section>
+<section id="keep-this-in-mind-for-part-5" class="level3">
+<h3 class="anchored" data-anchor-id="keep-this-in-mind-for-part-5">Keep This in Mind for Part 5</h3>
+<p>For a whole number <span class="math inline">\(n\)</span>, the top of the <span class="math inline">\(C(n,k)\)</span> formula contains the factor <span class="math inline">\((n-n)=0\)</span> once <span class="math inline">\(k\)</span> goes past <span class="math inline">\(n\)</span>, so the entries become 0 and the expansion stops. For a number like <span class="math inline">\(\frac{1}{2}\)</span>, no factor is ever zero, and the expansion never ends.</p>
+</section>
+</section>
+<section id="part-3-two-problems-about-curves" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-two-problems-about-curves">Part 3: Two Problems About Curves</h2>
+<p>Before calculus, two questions about curves had no general answer: how steep is a curve at one point, and how much area lies under it?</p>
+<section id="problem-1-the-slope-of-a-curve" class="level3">
+<h3 class="anchored" data-anchor-id="problem-1-the-slope-of-a-curve">Problem 1: The Slope of a Curve</h3>
+<p>A straight line has one slope, rise divided by run, the same everywhere. A curve bends, so its steepness changes from point to point. The same question appears in physics: if a graph shows distance against time, its steepness at an instant is the speed at that instant, like a speedometer reading.</p>
+<p>There is a catch. To find a slope you need two points, but you are asking about one. The classic trick is to take a second point close by, find the slope of the line through both, and then slide the second point ever closer.</p>
+<p>Take <span class="math inline">\(y=x^2\)</span> at the point <span class="math inline">\((1,1)\)</span> and a second point at <span class="math inline">\(x=1+h\)</span>, where <span class="math inline">\(h\)</span> is a small step. The slope between them is</p>
+<p><span class="math display">\[\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Step <span class="math inline">\(h\)</span></th>
+<th>Slope between the two points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(3\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(0.1\)</span></td>
+<td><span class="math inline">\(2.1\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(0.01\)</span></td>
+<td><span class="math inline">\(2.01\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(0.001\)</span></td>
+<td><span class="math inline">\(2.001\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>As <span class="math inline">\(h\)</span> shrinks, the slope settles toward <span class="math inline">\(2\)</span>. We say the slope of <span class="math inline">\(y=x^2\)</span> at <span class="math inline">\(x=1\)</span> is <span class="math inline">\(2\)</span>. The line with that slope that just touches the curve is the <em>tangent</em>.</p>
+</section>
+<section id="problem-2-the-area-under-a-curve" class="level3">
+<h3 class="anchored" data-anchor-id="problem-2-the-area-under-a-curve">Problem 2: The Area Under a Curve</h3>
+<p>Rectangles and triangles are easy. Curved regions are not. Archimedes (about 250 BCE) found the area of a parabola segment by filling it with more and more triangles; he showed it is <span class="math inline">\(\frac{4}{3}\)</span> of the largest triangle that fits inside. By the 1600s, Cavalieri, Fermat, Roberval and Wallis could find areas under <span class="math inline">\(y=x^n\)</span> for many whole-number powers <span class="math inline">\(n\)</span>, one clever argument at a time.</p>
+<p>Here is the basic idea for <span class="math inline">\(y=x^2\)</span> between <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=1\)</span>. Slice the region into <span class="math inline">\(n\)</span> thin strips, each of width <span class="math inline">\(\frac{1}{n}\)</span>, and treat each strip as a rectangle. Adding the rectangle areas gives an estimate that improves as <span class="math inline">\(n\)</span> grows:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Number of strips <span class="math inline">\(n\)</span></th>
+<th>Estimated area</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>0.385</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>0.33835</td>
+</tr>
+<tr class="odd">
+<td>1,000</td>
+<td>0.3338335</td>
+</tr>
+</tbody>
+</table>
+<p>The estimates settle toward <span class="math inline">\(\frac{1}{3}\)</span>.</p>
+</section>
+<section id="what-was-missing" class="level3">
+<h3 class="anchored" data-anchor-id="what-was-missing">What Was Missing</h3>
+<p>Each curve needed its own trick, and nothing connected slope to area. Notice what the two problems share: both use tiny pieces (a tiny step <span class="math inline">\(h\)</span>, tiny strips) and both ask what the answer approaches when the pieces get smaller. Handling “approaches” cleanly is the heart of calculus. The tool that finally made it routine was the infinite series.</p>
+</section>
+</section>
+<section id="part-4-infinite-series-adding-forever" class="level2">
+<h2 class="anchored" data-anchor-id="part-4-infinite-series-adding-forever">Part 4: Infinite Series, Adding Forever</h2>
+<p>An infinite series is a sum with no last term, and many of them still add up to a definite number.</p>
+<section id="walking-to-a-wall" class="level3">
+<h3 class="anchored" data-anchor-id="walking-to-a-wall">Walking to a Wall</h3>
+<p>Stand 1 metre from a wall. Walk half the distance, then half of what remains, then half again, forever. The distances are <span class="math inline">\(\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{16},\ldots\)</span>. After each step the total walked is <span class="math inline">\(\frac{1}{2}\)</span>, then <span class="math inline">\(\frac{3}{4}\)</span>, then <span class="math inline">\(\frac{7}{8}\)</span>, then <span class="math inline">\(\frac{15}{16}\)</span>, always closer to 1 but never past it. We write</p>
+<p><span class="math display">\[\frac{1}{2}+\frac{1}{4}+\frac{1}{8}+\frac{1}{16}+\cdots=1.\]</span></p>
+<p>The running totals <span class="math inline">\((\frac{1}{2}, \frac{3}{4}, \frac{7}{8},\ldots)\)</span> are called <em>partial sums</em>. If the partial sums home in on one fixed number, the series <em>converges</em> to that number. If they do not, the series <em>diverges</em>. The series <span class="math inline">\(1+2+3+\cdots\)</span> diverges because the totals grow without limit. The series <span class="math inline">\(1-1+1-1+\cdots\)</span> diverges because the totals flip between 1 and 0. A surprising case is <span class="math inline">\(1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\cdots\)</span>, which also diverges even though the terms shrink toward zero.</p>
+</section>
+<section id="the-geometric-series" class="level3">
+<h3 class="anchored" data-anchor-id="the-geometric-series">The Geometric Series</h3>
+<p>The most useful series multiplies by the same number each time. Call the first term <span class="math inline">\(a\)</span> and the multiplier <span class="math inline">\(r\)</span>:</p>
+<p><span class="math display">\[S=a+ar+ar^2+ar^3+\cdots\]</span></p>
+<p>Multiply both sides by <span class="math inline">\(r\)</span>: <span class="math inline">\(rS=ar+ar^2+ar^3+\cdots\)</span>. Subtract the second line from the first. Everything cancels except <span class="math inline">\(a\)</span>, so <span class="math inline">\(S-rS=a\)</span>, which gives</p>
+<p><span class="math display">\[S = \frac{a}{1-r}, \quad \text{when } -1&lt;r&lt;1\]</span></p>
+<p>With <span class="math inline">\(a=1\)</span> and <span class="math inline">\(r=\frac{1}{2}\)</span>, this gives <span class="math inline">\(\frac{1}{1-\frac{1}{2}}=2\)</span>, so <span class="math inline">\(1+\frac{1}{2}+\frac{1}{4}+\cdots=2\)</span>. Now take <span class="math inline">\(a=1\)</span> and <span class="math inline">\(r=-x\)</span>, with <span class="math inline">\(-1&lt;x&lt;1\)</span>:</p>
+<p><span class="math display">\[\frac{1}{1+x}=1-x+x^2-x^3+x^4-\cdots\]</span></p>
+<p>Remember this one. You can check it by long division, dividing 1 by 1 + x, and it will return in Part 5.</p>
+</section>
+<section id="why-series-are-so-useful" class="level3">
+<h3 class="anchored" data-anchor-id="why-series-are-so-useful">Why Series Are So Useful</h3>
+<p>A polynomial such as <span class="math inline">\(1-x+x^2-x^3\)</span> is easy to work with: you can add and multiply it, and you can find the slope and area of each power of <span class="math inline">\(x\)</span>. If a complicated curve can be written as an infinite polynomial, you can solve the slope or area problem for each term and then add up the answers. That is Newton’s central strategy.</p>
+</section>
+<section id="series-before-newton" class="level3">
+<h3 class="anchored" data-anchor-id="series-before-newton">Series Before Newton</h3>
+<p>In Kerala, India, Madhava of Sangamagrama (about 1340 to 1425) and later scholars of his school found infinite series for sine, cosine and the arctangent, including</p>
+<p><span class="math display">\[\frac{\pi}{4}=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\cdots\]</span></p>
+<p>In Europe the same series was found by James Gregory (1671) and by Leibniz (about 1673), and it is now often called the Madhava–Gregory–Leibniz series. Whether Madhava’s results reached Europe is still debated, and there is no firm evidence that they did. The series converges slowly: 10 terms give about 3.04, and 100 terms give about 3.13.</p>
+<p>Back in Part 2, the terms of <span class="math inline">\((1+0.01)^{10}\)</span> shrank so fast that four terms were enough. That is what makes infinite sums practical: when terms shrink quickly, you can stop early and still be close.</p>
+</section>
+</section>
+<section id="part-5-newtons-leap-the-binomial-theorem-for-any-exponent" class="level2">
+<h2 class="anchored" data-anchor-id="part-5-newtons-leap-the-binomial-theorem-for-any-exponent">Part 5: Newton’s Leap, the Binomial Theorem for Any Exponent</h2>
+<p>Around 1664 to 1665, while still a student in his early twenties, Isaac Newton discovered that the binomial formula keeps working when the exponent is not a whole number, if you accept an endless series as the answer.</p>
+<section id="the-clue" class="level3">
+<h3 class="anchored" data-anchor-id="the-clue">The Clue</h3>
+<p>The English mathematician John Wallis was trying to find the area of a quarter circle, which is the region under <span class="math inline">\(y=\sqrt{1-x^2}=(1-x^2)^{1/2}\)</span>. He could find areas for whole-number exponents, <span class="math inline">\((1-x^2)^0\)</span>, <span class="math inline">\((1-x^2)^1\)</span>, <span class="math inline">\((1-x^2)^2\)</span>, and tried to guess what a half-number exponent would give. Newton studied this work and saw that the coefficients followed the pattern <span class="math inline">\(\frac{n(n-1)(n-2)\cdots}{k!}\)</span>, the same rule from Part 2. The rule makes sense for any number <span class="math inline">\(n\)</span>, not only whole numbers.</p>
+</section>
+<section id="the-result" class="level3">
+<h3 class="anchored" data-anchor-id="the-result">The Result</h3>
+<p>For any exponent <span class="math inline">\(a\)</span>, and <span class="math inline">\(-1&lt;x&lt;1\)</span>:</p>
+<p><span class="math display">\[
+(1+x)^a = 1 + ax + \frac{a(a-1)}{2!}x^2 + \frac{a(a-1)(a-2)}{3!}x^3 + \cdots
+\]</span></p>
+<p>If <span class="math inline">\(a\)</span> is a positive whole number, a factor <span class="math inline">\((a-a)=0\)</span> eventually appears and the series stops: that is the old binomial theorem. For any other <span class="math inline">\(a\)</span> it never stops, which is why infinite series had to join the story.</p>
+</section>
+<section id="sanity-check-1-a-1" class="level3">
+<h3 class="anchored" data-anchor-id="sanity-check-1-a-1">Sanity Check 1: <span class="math inline">\(a=-1\)</span></h3>
+<p>The coefficients are <span class="math inline">\(-1\)</span>, then <span class="math inline">\(\frac{(-1)(-2)}{2}=1\)</span>, then <span class="math inline">\(\frac{(-1)(-2)(-3)}{6}=-1\)</span>, and so on. The result is <span class="math inline">\(1-x+x^2-x^3+\cdots\)</span>, exactly the geometric series from Part 4. The new formula agrees with something we already trust.</p>
+</section>
+<section id="sanity-check-2-afrac12" class="level3">
+<h3 class="anchored" data-anchor-id="sanity-check-2-afrac12">Sanity Check 2: <span class="math inline">\(a=\frac{1}{2}\)</span></h3>
+<p>The square root gets an expansion:</p>
+<p><span class="math display">\[\sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}-\frac{5x^4}{128}+\cdots\]</span></p>
+<p>Square the first three terms and the pieces line up: <span class="math inline">\((1+\frac{x}{2}-\frac{x^2}{8})^2=1+x+(\frac{x^2}{4}-\frac{x^2}{4})+\cdots=1+x+0\cdot x^2+\cdots\)</span>, so squaring the series gives back <span class="math inline">\(1+x\)</span>, which is what a square root should do. Newton checked his discovery this way, and by comparing with ordinary square-root arithmetic, rather than proving it. A full proof came much later.</p>
+<p>A numerical test: put <span class="math inline">\(x=0.21\)</span>, so <span class="math inline">\(\sqrt{1+x}=\sqrt{1.21}=1.1\)</span> exactly.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Terms used</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>up to <span class="math inline">\(x^2\)</span></td>
+<td>1.0994875</td>
+</tr>
+<tr class="even">
+<td>up to <span class="math inline">\(x^3\)</span></td>
+<td>1.1000663</td>
+</tr>
+<tr class="odd">
+<td>up to <span class="math inline">\(x^4\)</span></td>
+<td>1.0999903</td>
+</tr>
+</tbody>
+</table>
+<p>Each extra term pulls the answer closer to 1.1.</p>
+</section>
+<section id="why-this-mattered" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-mattered">Why This Mattered</h3>
+<p>Roots, reciprocals and other awkward expressions turned into sums of powers of <span class="math inline">\(x\)</span>, which are easy to handle. Newton described the result to Leibniz in letters in 1676. The next part shows what he did with it.</p>
+</section>
+</section>
+<section id="part-6-newtons-calculus-the-method-of-fluxions" class="level2">
+<h2 class="anchored" data-anchor-id="part-6-newtons-calculus-the-method-of-fluxions">Part 6: Newton’s Calculus, the Method of Fluxions</h2>
+<p>Newton turned the two problems into routines: a rule for slopes that comes straight out of the binomial theorem, and a rule for areas that he applied one term at a time to a series.</p>
+<section id="his-picture" class="level3">
+<h3 class="anchored" data-anchor-id="his-picture">His Picture</h3>
+<p>Newton thought of a curve as drawn by a moving point. The quantities involved, such as <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, change as time passes. He called a changing quantity a <em>fluent</em> (something that flows) and its rate of change a <em>fluxion</em>, written with a dot: <span class="math inline">\(\dot{x}\)</span> (“x-dot”) is the speed at which <span class="math inline">\(x\)</span> is changing. Dots are still used for rates of change with respect to time in physics today.</p>
+</section>
+<section id="step-1-slopes-using-the-binomial-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-slopes-using-the-binomial-theorem">Step 1: Slopes, Using the Binomial Theorem</h3>
+<p>Take <span class="math inline">\(y=x^n\)</span> with <span class="math inline">\(n\)</span> a positive whole number. Move <span class="math inline">\(x\)</span> forward by a tiny step <span class="math inline">\(h\)</span> and expand with the binomial theorem:</p>
+<p><span class="math display">\[
+(x+h)^n=x^n+n x^{n-1}h+C(n,2)x^{n-2}h^2+C(n,3)x^{n-3}h^3+\cdots
+\]</span></p>
+<p>Subtract <span class="math inline">\(x^n\)</span> to get the change in <span class="math inline">\(y\)</span>, then divide by <span class="math inline">\(h\)</span> to get the slope between the two points:</p>
+<p><span class="math display">\[\frac{\text{change in }y}{h}=n x^{n-1}+C(n,2)x^{n-2}h+C(n,3)x^{n-3}h^2+\cdots\]</span></p>
+<p>Every leftover term still contains <span class="math inline">\(h\)</span>. When <span class="math inline">\(h\)</span> is negligible they vanish, and the slope is <span class="math inline">\(n x^{n-1}\)</span>. Check with <span class="math inline">\(n=2\)</span>: the slope is <span class="math inline">\(2x\)</span>, which is <span class="math inline">\(2\)</span> at <span class="math inline">\(x=1\)</span>, matching the table in Part 3. Because the binomial series works for fractional exponents, the same rule gives, for example, a slope of <span class="math inline">\(\frac{1}{2}x^{-1/2}\)</span> for <span class="math inline">\(y=\sqrt{x}\)</span>.</p>
+</section>
+<section id="step-2-areas-by-the-reverse-rule" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-areas-by-the-reverse-rule">Step 2: Areas, by the Reverse Rule</h3>
+<p>The area under <span class="math inline">\(y=x^n\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(x\)</span> is <span class="math inline">\(\frac{x^{n+1}}{n+1}\)</span>. Check with <span class="math inline">\(n=2\)</span> and <span class="math inline">\(x=1\)</span>: the area is <span class="math inline">\(\frac{1}{3}\)</span>, matching Part 3. Notice that this is the slope rule run backwards: the slope of <span class="math inline">\(\frac{x^{n+1}}{n+1}\)</span> is <span class="math inline">\(x^n\)</span>. Part 8 comes back to why that matters so much.</p>
+</section>
+<section id="step-3-combine-with-series" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-combine-with-series">Step 3: Combine with Series</h3>
+<p>Now the plan from Part 4 works. Write a curve as an infinite polynomial, find the area under each power with the rule, and add.</p>
+<ul>
+<li>The curve <span class="math inline">\(y=\frac{1}{1+x}\)</span> equals <span class="math inline">\(1-x+x^2-x^3+\cdots\)</span> (Part 4). Its area from <span class="math inline">\(0\)</span> to <span class="math inline">\(x\)</span> is <span class="math inline">\(x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots\)</span>. This is the natural logarithm <span class="math inline">\(\ln(1+x)\)</span>, a series Nicholas Mercator published in 1668. With <span class="math inline">\(x=0.5\)</span>, ten terms give 0.40543, close to the true <span class="math inline">\(\ln(1.5)=0.40547\)</span>.</li>
+<li>The curve <span class="math inline">\(y=\sqrt{1-x^2}\)</span> is a quarter circle. Newton’s binomial series gives <span class="math inline">\(1-\frac{x^2}{2}-\frac{x^4}{8}-\frac{x^6}{16}-\cdots\)</span>, so its area is <span class="math inline">\(x-\frac{x^3}{6}-\frac{x^5}{40}-\frac{x^7}{112}-\cdots\)</span>. He used series like this to compute <span class="math inline">\(\pi\)</span> to about 15 decimal places.</li>
+</ul>
+<p>Curves that had each needed a special trick now all went through one machine.</p>
+</section>
+<section id="what-newton-wrote-and-when" class="level3">
+<h3 class="anchored" data-anchor-id="what-newton-wrote-and-when">What Newton Wrote and When</h3>
+<p>The main ideas date from 1665 to 1666, when he worked at home during an outbreak of plague that closed Cambridge. He wrote <em>De Analysi</em> in 1669 and the <em>Method of Fluxions</em> in 1671, but the first was circulated only among friends and the second was not published until 1736, after his death. His great book <em>Principia</em> (1687) used geometry in its proofs rather than the new methods.</p>
+</section>
+<section id="the-foggy-spot" class="level3">
+<h3 class="anchored" data-anchor-id="the-foggy-spot">The Foggy Spot</h3>
+<p>In Step 1 we divided by <span class="math inline">\(h\)</span>, which requires <span class="math inline">\(h\ne0\)</span>, and then threw terms away as if <span class="math inline">\(h=0\)</span>. Newton knew this was awkward. He tried explanations about “ultimate ratios” and “vanishing quantities”. Part 10 shows how that unease came back to haunt calculus.</p>
+</section>
+</section>
+<section id="part-7-leibnizs-calculus-differences-sums-and-better-notation" class="level2">
+<h2 class="anchored" data-anchor-id="part-7-leibnizs-calculus-differences-sums-and-better-notation">Part 7: Leibniz’s Calculus, Differences, Sums and Better Notation</h2>
+<p>Gottfried Wilhelm Leibniz reached calculus by a different road from Newton, through differences and sums of number sequences, and he built a notation so well chosen that we still use it.</p>
+<p>Leibniz (1646 to 1716) was a German philosopher, diplomat and mathematician. While working in Paris in the 1670s, he was set to study mathematics by Christiaan Huygens. He later said that reading Pascal’s work on the circle suggested the idea of a tiny “characteristic triangle” along a curve, whose sides are infinitely small steps.</p>
+<section id="differences-and-sums" class="level3">
+<h3 class="anchored" data-anchor-id="differences-and-sums">Differences and Sums</h3>
+<p>Start with the square numbers and write the differences between neighbours:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Squares</th>
+<th>0</th>
+<th>1</th>
+<th>4</th>
+<th>9</th>
+<th>16</th>
+<th>25</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Differences</td>
+<td></td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Add the differences: <span class="math inline">\(1+3+5+7+9=25\)</span>, which is just the last square minus the first (<span class="math inline">\(25-0\)</span>). The middle terms cancel out like a telescope folding up. So summing differences returns the original sequence, and taking differences of a sequence undoes a sum. Hold on to this: it is the whole of calculus in miniature.</p>
+</section>
+<section id="the-harmonic-triangle" class="level3">
+<h3 class="anchored" data-anchor-id="the-harmonic-triangle">The Harmonic Triangle</h3>
+<p>Huygens challenged Leibniz to add the reciprocals of the triangular numbers: <span class="math inline">\(\frac{1}{1}+\frac{1}{3}+\frac{1}{6}+\frac{1}{10}+\cdots\)</span>. To solve it, Leibniz built a triangle of fractions that turns Pascal’s idea upside down. In Pascal’s triangle each number is the sum of the two above it. In Leibniz’s, each number is the sum of the two below it:</p>
+<pre><code>                 1/1
+              1/2   1/2
+           1/3   1/6   1/3
+        1/4   1/12  1/12  1/4
+     1/5   1/20  1/30  1/20  1/5</code></pre>
+<p>For example, <span class="math inline">\(\frac{1}{6}=\frac{1}{12}+\frac{1}{12}\)</span>, and <span class="math inline">\(\frac{1}{2}=\frac{1}{3}+\frac{1}{6}\)</span>. Rearranged, the rule says each number is a difference of two others (<span class="math inline">\(\frac{1}{6}=\frac{1}{2}-\frac{1}{3}\)</span>), so long sums can collapse like the differences of squares above. In this way, <span class="math inline">\(\frac{1}{n(n+1)}=\frac{1}{n}-\frac{1}{n+1}\)</span>, and the series <span class="math inline">\(\frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\frac{1}{3\cdot4}+\cdots\)</span> adds to exactly 1. Doubling it solves Huygens’s puzzle: the reciprocals of the triangular numbers add to 2.</p>
+</section>
+<section id="from-sequences-to-curves" class="level3">
+<h3 class="anchored" data-anchor-id="from-sequences-to-curves">From Sequences to Curves</h3>
+<p>Now shrink the steps until they are infinitely small. Leibniz wrote <span class="math inline">\(dx\)</span> for a tiny step in <span class="math inline">\(x\)</span> (<span class="math inline">\(d\)</span> for <em>differentia</em>, “difference”) and <span class="math inline">\(dy\)</span> for the matching tiny step in <span class="math inline">\(y\)</span>.</p>
+<ul>
+<li>The slope of a curve is the ratio of the tiny steps, <span class="math inline">\(\frac{dy}{dx}\)</span>.</li>
+<li>The area under a curve is a sum of thin strips of height <span class="math inline">\(y\)</span> and width <span class="math inline">\(dx\)</span>. Leibniz wrote it <span class="math inline">\(\int y\,dx\)</span>, with <span class="math inline">\(\int\)</span> an elongated S for <em>summa</em>, “sum”. He first used these symbols in manuscripts in autumn 1675.</li>
+</ul>
+<p>He then made a set of rules for working with them. One example is the product rule. If <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> each grow by a tiny amount, then</p>
+<p><span class="math display">\[(u+du)(v+dv)-uv=u\,dv+v\,du+du\,dv\]</span></p>
+<p>The last term, a tiny step times another tiny step, is far smaller than the others and is dropped, leaving <span class="math inline">\(d(uv)=u\,dv+v\,du\)</span>. And the rule for powers matches Newton’s: <span class="math inline">\(d(x^n)=n x^{n-1}\,dx\)</span>.</p>
+</section>
+<section id="why-the-notation-won" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-notation-won">Why the Notation Won</h3>
+<p>Because <span class="math inline">\(\frac{dy}{dx}\)</span> behaves like a fraction, rules look almost automatic. If <span class="math inline">\(y\)</span> depends on <span class="math inline">\(u\)</span> and <span class="math inline">\(u\)</span> depends on <span class="math inline">\(x\)</span>, then <span class="math inline">\(\frac{dy}{dx}=\frac{dy}{du}\times\frac{du}{dx}\)</span>, as though <span class="math inline">\(du\)</span> cancelled. Leibniz thought carefully about symbols, believing that a good notation does part of the thinking for you.</p>
+</section>
+<section id="two-roads-side-by-side" class="level3">
+<h3 class="anchored" data-anchor-id="two-roads-side-by-side">Two Roads, Side by Side</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Newton</th>
+<th>Leibniz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Main picture</td>
+<td>Quantities flowing in time</td>
+<td>Sequences, differences and sums</td>
+</tr>
+<tr class="even">
+<td>Key tool</td>
+<td>Infinite series, especially the binomial series</td>
+<td>Notation and rules for differentials</td>
+</tr>
+<tr class="odd">
+<td>Slope</td>
+<td>Fluxion, written <span class="math inline">\(\dot{x}\)</span></td>
+<td><span class="math inline">\(\frac{dy}{dx}\)</span></td>
+</tr>
+<tr class="even">
+<td>Area</td>
+<td>Reverse the slope rule, term by term</td>
+<td><span class="math inline">\(\int y\,dx\)</span></td>
+</tr>
+<tr class="odd">
+<td>Main ideas found</td>
+<td>1665 to 1666</td>
+<td>1675</td>
+</tr>
+<tr class="even">
+<td>First in print</td>
+<td>Shorter pieces from 1704; fluxions in 1736</td>
+<td>1684 (slopes), 1686 (areas)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="part-8-why-it-is-one-subject-slope-and-area-undo-each-other" class="level2">
+<h2 class="anchored" data-anchor-id="part-8-why-it-is-one-subject-slope-and-area-undo-each-other">Part 8: Why It Is One Subject, Slope and Area Undo Each Other</h2>
+<p>The deepest discovery was that finding slopes and finding areas are opposite operations, the way subtraction undoes addition. This is called the fundamental theorem of calculus.</p>
+<section id="a-preview-inside-pascals-triangle" class="level3">
+<h3 class="anchored" data-anchor-id="a-preview-inside-pascals-triangle">A Preview Inside Pascal’s Triangle</h3>
+<p>Pascal’s addition rule can be turned around: an entry minus one of the two numbers above it gives the other. Sums and differences also work along the diagonals:</p>
+<ul>
+<li>Add the numbers down the diagonal 1, 2, 3, 4. The total, 10, appears in the next diagonal (Row 5, position 2).</li>
+<li>Take differences in that next diagonal, 1, 3, 6, 10, and you get back 2, 3, 4, because 3 − 1 = 2, 6 − 3 = 3 and 10 − 6 = 4.</li>
+</ul>
+<p>Summing one diagonal builds the next. Differencing the next one gives the first back. Leibniz saw the same thing with the squares in Part 7: the sum of differences is the last term minus the first.</p>
+</section>
+<section id="the-continuous-version" class="level3">
+<h3 class="anchored" data-anchor-id="the-continuous-version">The Continuous Version</h3>
+<p>Let <span class="math inline">\(A(x)\)</span> be the area under a curve <span class="math inline">\(y\)</span> from the starting line up to the position <span class="math inline">\(x\)</span>. Now move <span class="math inline">\(x\)</span> forward by a tiny step <span class="math inline">\(h\)</span>. The area grows by a thin strip about <span class="math inline">\(y\)</span> tall and <span class="math inline">\(h\)</span> wide, so</p>
+<p><span class="math display">\[\frac{\text{change in }A}{h}\approx y\]</span></p>
+<p>As h shrinks, the approximation becomes exact. The slope of the area function is the height of the curve:</p>
+<p><span class="math display">\[\frac{dA}{dx}=y\]</span></p>
+<p>So area-finding undoes slope-finding. That explains the power rules you met in Part 6: the slope of <span class="math inline">\(\frac{x^{n+1}}{n+1}\)</span> is <span class="math inline">\(x^n\)</span>, so <span class="math inline">\(\frac{x^{n+1}}{n+1}\)</span> is the area function for <span class="math inline">\(x^n\)</span>.</p>
+</section>
+<section id="a-shortcut-that-follows" class="level3">
+<h3 class="anchored" data-anchor-id="a-shortcut-that-follows">A Shortcut That Follows</h3>
+<p>To find the area under <span class="math inline">\(y\)</span> between two positions <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, find any function <span class="math inline">\(F\)</span> whose slope is <span class="math inline">\(y\)</span>, then compute <span class="math inline">\(F(b)-F(a)\)</span>. This is the same last-minus-first idea as the telescoping squares. In Leibniz’s notation:</p>
+<p><span class="math display">\[\int_a^b y\,dx=F(b)-F(a), \quad \text{where } \frac{dF}{dx}=y\]</span></p>
+<p>Example: for <span class="math inline">\(y=x^2\)</span>, take <span class="math inline">\(F=\frac{x^3}{3}\)</span>. The area under the curve from <span class="math inline">\(x=1\)</span> to <span class="math inline">\(x=2\)</span> is <span class="math inline">\(\frac{8}{3}-\frac{1}{3}=\frac{7}{3}\)</span>. No strips and no limits of rectangle sums are needed.</p>
+</section>
+<section id="who-saw-it-first" class="level3">
+<h3 class="anchored" data-anchor-id="who-saw-it-first">Who Saw It First</h3>
+<p>Pieces of the idea were known before. Isaac Barrow, Newton’s teacher at Cambridge, and James Gregory had geometric versions in the 1660s. What Newton and Leibniz added was a general, step-by-step method for any curve, with notation, rules and (for Newton) series to go with it. Before them, slope and area were two separate puzzles. After them, they were two sides of one subject.</p>
+</section>
+</section>
+<section id="part-9-the-quarrel-over-credit" class="level2">
+<h2 class="anchored" data-anchor-id="part-9-the-quarrel-over-credit">Part 9: The Quarrel Over Credit</h2>
+<p>Historians today agree that Newton and Leibniz found calculus independently, Newton first and Leibniz first in print, but a bitter dispute over credit split British and European mathematics for about a century.</p>
+<section id="what-happened" class="level3">
+<h3 class="anchored" data-anchor-id="what-happened">What Happened</h3>
+<ol type="1">
+<li>1665 to 1666: Newton works out his fluxion methods and series, and tells almost no one.</li>
+<li>1669: Newton’s <em>De Analysi</em> circulates in manuscript among a few friends in England.</li>
+<li>1675: Leibniz, working alone in Paris, develops his own differentials and the <span class="math inline">\(\int\)</span> symbol.</li>
+<li>1676: Leibniz and Newton exchange letters through the Royal Society’s secretary, Henry Oldenburg. Newton describes his binomial series but hides his fluxion method in a coded sentence. On a visit to London, Leibniz is shown some of Newton’s papers on series.</li>
+<li>1684 and 1686: Leibniz publishes his differential and integral calculus. These are the first printed accounts of calculus anywhere.</li>
+<li>1699 to 1712: Newton’s supporters accuse Leibniz of copying. Leibniz asks the Royal Society to judge, but Newton, its president, appoints the committee. Its report, published in 1713, sides with Newton, and Newton secretly wrote much of it.</li>
+<li>1716: Leibniz dies. Newton lives until 1727.</li>
+</ol>
+</section>
+<section id="what-historians-now-think" class="level3">
+<h3 class="anchored" data-anchor-id="what-historians-now-think">What Historians Now Think</h3>
+<p>Leibniz’s own notes from 1675 show his methods developing step by step from his own work on sequences and differences. The papers he saw in London in 1676 were about series, not about the core of the method. Newton’s work was earlier, Leibniz’s was independent, and the two are different in approach and notation, as the table in Part 7 shows. Both are credited today.</p>
+</section>
+<section id="what-it-cost" class="level3">
+<h3 class="anchored" data-anchor-id="what-it-cost">What It Cost</h3>
+<p>British mathematicians stayed loyal to Newton’s dots and geometric style for about 100 years. Mathematicians on the Continent, including the Bernoulli brothers, Euler, Lagrange and Laplace, used Leibniz’s notation and pushed calculus forward quickly. In 1812 three Cambridge students, Charles Babbage, John Herschel and George Peacock, founded the Analytical Society to bring the Leibniz notation to Britain. Babbage joked that the choice was between “d-ism” and “dot-age”.</p>
+</section>
+<section id="the-bigger-lesson" class="level3">
+<h3 class="anchored" data-anchor-id="the-bigger-lesson">The Bigger Lesson</h3>
+<p>Two people reached the same place because the ground was ready: Pascal’s triangle, the binomial theorem, series, Wallis’s areas, Barrow’s geometry. Ideas that are ripe tend to be found more than once.</p>
+</section>
+</section>
+<section id="part-10-the-crisis-of-rigor-can-you-divide-by-something-that-becomes-zero" class="level2">
+<h2 class="anchored" data-anchor-id="part-10-the-crisis-of-rigor-can-you-divide-by-something-that-becomes-zero">Part 10: The Crisis of Rigor, Can You Divide by Something That Becomes Zero?</h2>
+<p>Calculus gave right answers from the start, but it rested on “infinitely small” quantities that nobody could define clearly, and in 1734 a bishop said so in print.</p>
+<section id="the-logical-hole" class="level3">
+<h3 class="anchored" data-anchor-id="the-logical-hole">The Logical Hole</h3>
+<p>Look again at the slope calculation in Part 3. We found the slope between two points was <span class="math inline">\(2+h\)</span>. To get 2 we then said “<span class="math inline">\(h\)</span> becomes zero”. But earlier we divided <span class="math inline">\(2h+h^2\)</span> by <span class="math inline">\(h\)</span>, which is only allowed if <span class="math inline">\(h\)</span> is <em>not</em> zero. So <span class="math inline">\(h\)</span> was treated as nonzero in one line and zero in the next.</p>
+<p>Newton called the vanishing steps “moments” and “ultimate ratios”. Leibniz called <span class="math inline">\(dx\)</span> “infinitely small but not zero”. Neither explanation was precise. In <em>The Analyst</em> (1734), the philosopher and bishop George Berkeley attacked calculus on exactly this point and mocked the tiny steps as the “ghosts of departed quantities”. As logic, his criticism was fair. The answers were right, but nobody had yet explained why.</p>
+</section>
+<section id="series-without-brakes" class="level3">
+<h3 class="anchored" data-anchor-id="series-without-brakes">Series Without Brakes</h3>
+<p>The same carelessness showed up with infinite series. Put <span class="math inline">\(x=1\)</span> into the series <span class="math inline">\(\frac{1}{1+x}=1-x+x^2-x^3+\cdots\)</span> and you get <span class="math inline">\(\frac{1}{2}=1-1+1-1+\cdots\)</span>. But the partial sums of that series jump between 1 and 0 forever, so it has no sum. The formula only works for <span class="math inline">\(-1&lt;x&lt;1\)</span>, as we noted in Parts 4 and 5. Without a clear rule for when a series converges, some arguments produced nonsense.</p>
+</section>
+<section id="the-1700s-power-without-foundations" class="level3">
+<h3 class="anchored" data-anchor-id="the-1700s-power-without-foundations">The 1700s: Power Without Foundations</h3>
+<ul>
+<li>Brook Taylor (1715) and Colin Maclaurin (1742) generalised Newton’s trick. A function represented by its Taylor series near 0 can be written as <span class="math inline">\(f(0)+f'(0)x+\frac{f''(0)x^2}{2!}+\frac{f'''(0)x^3}{3!}+\cdots\)</span>, where <span class="math inline">\(f'\)</span>, <span class="math inline">\(f''\)</span>, <span class="math inline">\(f'''\)</span> are the slope, the slope of the slope, and so on. Apply this to <span class="math inline">\(f(x)=(1+x)^a\)</span> and the <span class="math inline">\(k\)</span>th coefficient is <span class="math inline">\(\frac{a(a-1)\cdots(a-k+1)}{k!}\)</span>, which is Newton’s binomial series. The binomial theorem turns out to be one case of a general rule.</li>
+<li>Leonhard Euler (1707 to 1783) made the <em>function</em> the central object of study. He wrote down series for <span class="math inline">\(e^x\)</span>, <span class="math inline">\(\sin x\)</span> and <span class="math inline">\(\cos x\)</span>, as well as a great many other results. Some of his arguments would not pass today’s standards.</li>
+<li>Jean le Rond d’Alembert argued in the 1750s that calculus should rest on the idea of a <em>limit</em>, a number that a quantity gets as close to as we like.</li>
+<li>Joseph-Louis Lagrange (1797) tried to rebuild calculus using only power series, with no infinitesimals. It did not work for all functions, but he gave us the <span class="math inline">\(f'(x)\)</span> notation for slope.</li>
+</ul>
+<p>By 1800, calculus could solve problems about planets, tides, heat and vibrating strings, yet its foundation was still open to Berkeley’s objection.</p>
+</section>
+</section>
+<section id="part-11-calculus-in-its-modern-form-the-limit" class="level2">
+<h2 class="anchored" data-anchor-id="part-11-calculus-in-its-modern-form-the-limit">Part 11: Calculus in Its Modern Form, the Limit</h2>
+<p>In the 1800s, Cauchy, Weierstrass, Riemann and others replaced vague “infinitely small” quantities with the precise idea of a limit, and that is the calculus taught in schools today.</p>
+<section id="the-limit" class="level3">
+<h3 class="anchored" data-anchor-id="the-limit">The Limit</h3>
+<p>In 1821, Augustin-Louis Cauchy defined a limit in words: a quantity has a limit if it gets as close to a fixed value as we like and stays that close. Karl Weierstrass and others in the 1850s and 1860s turned this into a precise statement, often called the <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> definition (epsilon–delta). It works like a challenge game. Someone names how close to the target <span class="math inline">\(L\)</span> you must get (the tolerance, <span class="math inline">\(\varepsilon\)</span>). You must answer with how close to the input <span class="math inline">\(a\)</span> you must stay (<span class="math inline">\(\delta\)</span>).</p>
+<p><span class="math display">\[\lim_{x\to a}f(x)=L \quad \text{means: for every }\varepsilon&gt;0\text{ there is }\delta&gt;0\text{ such that }0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon\]</span></p>
+<p>Example: for <span class="math inline">\(f(h)=2+h\)</span>, the limit as <span class="math inline">\(h\)</span> goes to 0 is 2. If someone demands an answer within <span class="math inline">\(\varepsilon\)</span> of 2, you reply <span class="math inline">\(\delta=\varepsilon\)</span>, because whenever <span class="math inline">\(0&lt;|h|&lt;\varepsilon\)</span> we have <span class="math inline">\(|(2+h)-2|=|h|&lt;\varepsilon\)</span>. Notice the condition <span class="math inline">\(0&lt;|h|\)</span>. The limit never asks what happens at <span class="math inline">\(h=0\)</span>, only what happens near it. That answers Berkeley: we never divide by zero, and we never need <span class="math inline">\(h\)</span> to be “infinitely small”.</p>
+</section>
+<section id="the-derivative" class="level3">
+<h3 class="anchored" data-anchor-id="the-derivative">The Derivative</h3>
+<p>The slope at <span class="math inline">\(x\)</span> is now defined as a limit:</p>
+<p><span class="math display">\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\]</span></p>
+<p>The computation is the one Newton did with the binomial theorem. What changed is the meaning of the last step: the leftover terms containing <span class="math inline">\(h\)</span> do not vanish by magic, they have limit 0.</p>
+</section>
+<section id="the-integral" class="level3">
+<h3 class="anchored" data-anchor-id="the-integral">The Integral</h3>
+<p>Bernhard Riemann (1854, published 1867) defined the area under a curve as the limit of sums of thin rectangles as the strips get narrower, exactly the idea behind the table in Part 3. Henri Lebesgue (1902) extended it to much wilder functions. The symbols <span class="math inline">\(\int\)</span> and <span class="math inline">\(dx\)</span> survive from Leibniz.</p>
+</section>
+<section id="series" class="level3">
+<h3 class="anchored" data-anchor-id="series">Series</h3>
+<p>A series is now defined by its partial sums: it converges to <span class="math inline">\(S\)</span> if the partial sums have limit <span class="math inline">\(S\)</span>. Tests for convergence were developed, and Niels Henrik Abel gave a complete proof of Newton’s binomial series in 1826. The fundamental theorem of Part 8 became a proved theorem, with conditions, instead of a pattern.</p>
+</section>
+<section id="then-and-now" class="level3">
+<h3 class="anchored" data-anchor-id="then-and-now">Then and Now</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Newton and Leibniz era (1665 to 1700s)</th>
+<th>Modern form (1800s onward)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Slope</td>
+<td>Ratio of vanishing or infinitely small steps</td>
+<td>Limit of <span class="math inline">\(\frac{f(x+h)-f(x)}{h}\)</span></td>
+</tr>
+<tr class="even">
+<td>Area</td>
+<td>Sum of infinitely many infinitely thin strips</td>
+<td>Limit of sums of rectangles (Riemann)</td>
+</tr>
+<tr class="odd">
+<td>Infinite series</td>
+<td>Add every term, with no test</td>
+<td>Limit of the partial sums, with tests for convergence</td>
+</tr>
+<tr class="even">
+<td>Foundation</td>
+<td>Infinitesimals and “ultimate ratios”</td>
+<td>The ε–δ limit</td>
+</tr>
+<tr class="odd">
+<td>Notation in use today</td>
+<td>Leibniz’s <span class="math inline">\(\frac{dy}{dx}\)</span> and <span class="math inline">\(\int\)</span>, Newton’s dot for time, Lagrange’s <span class="math inline">\(f'\)</span></td>
+<td>The same symbols, with new definitions behind them</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="one-more-twist" class="level3">
+<h3 class="anchored" data-anchor-id="one-more-twist">One More Twist</h3>
+<p>In the 1960s, Abraham Robinson showed with mathematical logic that infinitesimals can be made completely rigorous after all. This “non-standard analysis” is a different but valid foundation, closer to Leibniz’s original picture. It is not what most courses use, but it shows that his instinct was not nonsense.</p>
+</section>
+<section id="the-order-flipped" class="level3">
+<h3 class="anchored" data-anchor-id="the-order-flipped">The Order Flipped</h3>
+<p>Historically the order was series first, slopes and areas second, limits last. A modern course runs almost the reverse: limits, then derivatives, then integrals, then series. The derivative of <span class="math inline">\(x^n\)</span> you will compute in class still starts by expanding <span class="math inline">\((x+h)^n\)</span> with the binomial theorem, the same step Newton took more than 350 years ago.</p>
+</section>
+</section>
+<section id="timeline-how-each-idea-fed-the-next" class="level2">
+<h2 class="anchored" data-anchor-id="timeline-how-each-idea-fed-the-next">Timeline: How Each Idea Fed the Next</h2>
+<p>Each step below handed the next one a tool it needed: a table, then a formula, then series, then slope and area rules, then a firm foundation.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Who</th>
+<th>What they did</th>
+<th>What it gave calculus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>About 200 BCE (uncertain)</td>
+<td>Pingala, India</td>
+<td>Described a staircase table of counts for poetic metres</td>
+<td>The table of coefficients</td>
+</tr>
+<tr class="even">
+<td>About 250 BCE</td>
+<td>Archimedes</td>
+<td>Found the area of a parabola segment using triangles</td>
+<td>A method for exact curved areas</td>
+</tr>
+<tr class="odd">
+<td>About 1000 to 1300</td>
+<td>Al-Karaji, Khayyam, Jia Xian, Yang Hui</td>
+<td>Studied the triangle and expansions of <span class="math inline">\((a+b)^n\)</span> for whole <span class="math inline">\(n\)</span></td>
+<td>The binomial theorem for whole exponents</td>
+</tr>
+<tr class="even">
+<td>About 1340 to 1425</td>
+<td>Madhava and the Kerala school</td>
+<td>Found series for sine, cosine, arctangent and <span class="math inline">\(\pi\)</span></td>
+<td>Infinite series as a working tool</td>
+</tr>
+<tr class="odd">
+<td>1654 (printed 1665)</td>
+<td>Pascal</td>
+<td>Treated the triangle and counting systematically, with proofs</td>
+<td>The link between the triangle and <span class="math inline">\(C(n,k)\)</span></td>
+</tr>
+<tr class="even">
+<td>1656</td>
+<td>Wallis</td>
+<td>Found areas under curves by spotting patterns</td>
+<td>The clue Newton followed</td>
+</tr>
+<tr class="odd">
+<td>1665 to 1666</td>
+<td>Newton</td>
+<td>Binomial series, slopes via the binomial theorem, term-by-term areas</td>
+<td>Calculus built on series</td>
+</tr>
+<tr class="even">
+<td>1668</td>
+<td>Mercator</td>
+<td>Published the series for the logarithm</td>
+<td>Proof that area can be found through series</td>
+</tr>
+<tr class="odd">
+<td>1675</td>
+<td>Leibniz</td>
+<td>Introduced <span class="math inline">\(dx\)</span>, <span class="math inline">\(dy\)</span> and <span class="math inline">\(\int\)</span></td>
+<td>Notation and rules for differentials</td>
+</tr>
+<tr class="even">
+<td>1684 and 1686</td>
+<td>Leibniz</td>
+<td>Published differential and integral calculus</td>
+<td>Calculus becomes public</td>
+</tr>
+<tr class="odd">
+<td>1687</td>
+<td>Newton</td>
+<td><em>Principia</em>: laws of motion and gravity, argued with geometry and “first and last ratios”</td>
+<td>Calculus-style thinking applied to the heavens</td>
+</tr>
+<tr class="even">
+<td>1715 and 1742</td>
+<td>Taylor and Maclaurin</td>
+<td>Series for any well-behaved function</td>
+<td>The binomial series becomes a special case</td>
+</tr>
+<tr class="odd">
+<td>1734</td>
+<td>Berkeley</td>
+<td><em>The Analyst</em>, an attack on infinitesimals</td>
+<td>Pressure to fix the foundations</td>
+</tr>
+<tr class="even">
+<td>1748</td>
+<td>Euler</td>
+<td><em>Introduction to the Analysis of the Infinite</em></td>
+<td>Functions placed at the centre</td>
+</tr>
+<tr class="odd">
+<td>1821</td>
+<td>Cauchy</td>
+<td>Defined limits, continuity, derivative and integral through limits</td>
+<td>The limit-based foundation</td>
+</tr>
+<tr class="even">
+<td>1850s to 1860s</td>
+<td>Weierstrass and Riemann</td>
+<td>The <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> definition and the integral as a limit of sums</td>
+<td>Today’s definitions</td>
+</tr>
+<tr class="odd">
+<td>1960s</td>
+<td>Robinson</td>
+<td>Non-standard analysis</td>
+<td>Infinitesimals made rigorous</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="check-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="check-yourself">Check Yourself</h2>
+<p>Try these in order; each uses an idea from one of the parts above. Answers follow the questions.</p>
+<ol type="1">
+<li>Build Row 8 of Pascal’s triangle from Row 7 <span class="math inline">\((1, 7, 21, 35, 35, 21, 7, 1)\)</span>.</li>
+<li>Expand <span class="math inline">\((x+2)^4\)</span> using Row 4 of the triangle.</li>
+<li>Use the first three terms of the binomial expansion to estimate <span class="math inline">\(1.02^5\)</span>.</li>
+<li>Use Newton’s formula with <span class="math inline">\(a=-2\)</span> to write the first four terms of <span class="math inline">\((1+x)^{-2}\)</span>.</li>
+<li>Use the geometric series formula to find <span class="math inline">\(3+1+\frac{1}{3}+\frac{1}{9}+\cdots\)</span>.</li>
+<li>Find the slope of <span class="math inline">\(y=x^3\)</span> at <span class="math inline">\(x=2\)</span> by expanding <span class="math inline">\((2+h)^3\)</span>, subtracting 8, dividing by <span class="math inline">\(h\)</span> and letting <span class="math inline">\(h\)</span> shrink.</li>
+<li>Use the area rule (the area under <span class="math inline">\(x^n\)</span> from 0 to <span class="math inline">\(x\)</span> is <span class="math inline">\(\frac{x^{n+1}}{n+1}\)</span>) to find the area under <span class="math inline">\(y=x^3\)</span> from <span class="math inline">\(x=0\)</span> to <span class="math inline">\(x=2\)</span>.</li>
+<li>In one or two sentences, explain what was wrong with the original “let h become zero” argument for slopes, and how the limit fixes it.</li>
+</ol>
+<section id="answers" class="level3">
+<h3 class="anchored" data-anchor-id="answers">Answers</h3>
+<ol type="1">
+<li><span class="math inline">\(1, 8, 28, 56, 70, 56, 28, 8, 1\)</span>. Each middle entry is the sum of the two above it, such as <span class="math inline">\(7+21=28\)</span>.</li>
+<li><span class="math inline">\(x^4+4x^3(2)+6x^2(4)+4x(8)+16=x^4+8x^3+24x^2+32x+16\)</span>.</li>
+<li><span class="math inline">\(1.02^5=(1+0.02)^5\approx1+5(0.02)+10(0.02)^2=1+0.1+0.004=1.104\)</span>. The true value is <span class="math inline">\(1.10408\ldots\)</span>, so three terms are already close.</li>
+<li><span class="math inline">\(1-2x+3x^2-4x^3\)</span>, because the coefficients are <span class="math inline">\(1\)</span>, <span class="math inline">\(-2\)</span>, <span class="math inline">\(\frac{(-2)(-3)}{2}=3\)</span>, and <span class="math inline">\(\frac{(-2)(-3)(-4)}{6}=-4\)</span>.</li>
+<li>Here <span class="math inline">\(a=3\)</span> and <span class="math inline">\(r=\frac{1}{3}\)</span>, so the sum is <span class="math inline">\(\frac{3}{1-\frac{1}{3}}=4.5\)</span>.</li>
+<li><span class="math inline">\((2+h)^3=8+12h+6h^2+h^3\)</span>. Subtract 8 and divide by <span class="math inline">\(h\)</span> to get <span class="math inline">\(12+6h+h^2\)</span>. As <span class="math inline">\(h\)</span> shrinks this approaches 12. The rule <span class="math inline">\(3x^2\)</span> also gives 12 at <span class="math inline">\(x=2\)</span>.</li>
+<li>The area is <span class="math inline">\(\frac{x^4}{4}\)</span> evaluated at <span class="math inline">\(x=2\)</span>, which is <span class="math inline">\(\frac{16}{4}=4\)</span>.</li>
+<li>The old argument divided by <span class="math inline">\(h\)</span>, which needs <span class="math inline">\(h\ne0\)</span>, and then set <span class="math inline">\(h=0\)</span> to drop terms, so <span class="math inline">\(h\)</span> was both nonzero and zero. The limit only asks what the quotient gets close to when <span class="math inline">\(h\)</span> is near 0 but never equal to 0, so there is no division by zero and no need for infinitely small numbers.</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gvgk\.in\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Currently associated with <a href="https://farmhill.in"><em>Farm Hill Education Trust</em></a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="mailto:venu.gvgk@gmail.com">
+      <i class="bi bi-envelope-at" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/venugvgk">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.facebook.com/venu.gvgk">
+      <i class="bi bi-facebook" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://instagram.com/venu.gvgk">
+      <i class="bi bi-instagram" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
