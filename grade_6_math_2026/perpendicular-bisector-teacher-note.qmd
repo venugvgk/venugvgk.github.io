@@ -1,0 +1,142 @@
+---
+title: Perpendicular bisector - teacher note
+date: 2026-12-29
+page-layout: article
+format:
+  html:
+    toc: true
+    number-sections: false
+    code-fold: false
+---
+
+Ask a student to draw a perpendicular bisector and most will produce it: radius more than half, arc on top, arc at the bottom, change the centre, repeat, join. Ask why it works and you will usually get silence. To them it is magic.
+
+We want them to see something else. A line is a **collection of points**, and here is a collection that obeys one rule: *every point on it is as far from A as it is from B.* Once a student holds this, the construction needs no memorising. Two circles are just a clever way of finding two such points.
+
+So hold back the compass for a while.
+
+{{< downloadthis "Perpendicular-bisector-teacher-note.pdf" dname="perpendicular-bisector-teacher-note" label="Download teacher note (PDF)" icon="file-earmark-pdf" type="success" >}}
+
+# Before you begin
+
+This lesson sits on a few ideas. Spend some time on them if they are shaky.
+
+- A **point** that moves leaves a trail behind. That trail is a line, straight or curved.
+- We can give a moving point a **rule**, and the rule decides the shape of the trail.
+- Parallel lines are a good first example. Take every point on a line, turn all of them in the *same* direction and walk them the *same* distance. You get a parallel line. The direction need not be at right angles.
+
+![Every point moves in the same direction by the same distance. The new positions form a parallel line.](figures/parallel.svg)
+
+You also need the plain facts of distance, and a right angle as half of a straight angle.
+
+# 1. Two students and a third
+
+Make two students stand a few metres apart. Call them A and B. Ask a third to stand so that she is as far from A as from B.
+
+![The easiest place to start: the midpoint.](figures/friends.svg)
+
+Most will go to the midpoint. Good. Now ask: **is this the only place?** Give them time. Someone will step back and find another spot, and then another.
+
+![Many spots, all obeying the same rule.](figures/many-spots.svg)
+
+# 2. Let her walk
+
+Ask her to start at the midpoint and keep walking without ever breaking the rule. Which way should she go?
+
+Let them try wrong directions. If she drifts towards B, she is now closer to B than to A, and the angle on that side is less than 90°. Drifting towards A does the same on the other side. The only way to go is with the two angles equal, which makes each of them 90°.
+
+![Drift to one side and the two distances stop being equal.](figures/wrong-way.svg)
+
+With only a ruler or a tape she can still do it: take a small step, measure to A and to B, correct, step again. It is rough, but it makes the rule physical. She is *building* the line point by point.
+
+![Step, measure both distances, step again.](figures/small-steps.svg)
+
+# 3. Say the condition out loud
+
+Now ask the class to state what they found, in their own words first. Only then give the name.
+
+> The **perpendicular bisector** of AB is the line made of all points that are equidistant from A and B. It cuts AB into two equal halves (*bisects*) and stands at 90° to it (*perpendicular*).
+
+![The line we were walking along.](figures/named.svg)
+
+Then ask: *how would you find such points on paper, without trial and error?*
+
+# 4. Remind them what a circle is
+
+Ask: what is a circle? Push past "a round shape" until they say: all the points at a fixed distance from a centre.
+
+![A circle is a rule too: stay 3 cm from O.](figures/circle.svg)
+
+So if you want all the points 5 cm from A, draw one circle. You have them all, at once.
+
+![All the points that are 5 cm from A.](figures/one-circle.svg)
+
+# 5. Two circles
+
+Draw a circle of the same radius around B. **What is special about the points where the two circles meet?** Each is 5 cm from A and 5 cm from B. So each is equidistant from both, and each is on our line.
+
+![AB is 8 cm and both radii are 5 cm. X and Y belong to both circles.](figures/two-circles.svg)
+
+We found two points. Exactly one straight line passes through two points, so joining X and Y gives the whole perpendicular bisector.
+
+![Join X and Y.](figures/joined.svg)
+
+# 6. What if the radius is small?
+
+Let them try a radius less than half of AB. They will get two perfectly good sets of points, one round A and one round B, with **nothing in common**. At exactly half, the circles touch at one point, the midpoint, and one point is not enough to fix a line.
+
+![Radius less than half of AB.](figures/radius-small.svg)
+
+![Radius exactly half of AB.](figures/radius-half.svg)
+
+"Radius more than half" now has a reason behind it.
+
+# 7. Only now, the arcs
+
+We never needed the whole circle, only the parts near the crossings. Draw the textbook construction and ask them to point to the hidden circles.
+
+![The familiar construction: two short pieces of each circle.](figures/step4.svg)
+
+# 8. Arcs on the same side
+
+This is the test of whether they have understood. Draw a segment close to the bottom edge of the board and say: there is no room below. What will you do?
+
+Take one radius and cross two arcs above the line. Take a **different** radius and cross two more arcs, again above. Within each pair the radius is the same for A and for B. Both crossings are equidistant from A and B, so both lie on the bisector.
+
+![Two radii, one side, the same line.](figures/same-side.svg)
+
+We usually draw above and below only because it is easier to see, and the far-apart points make the joining more accurate. Try five or six radii and watch the line appear by itself.
+
+![Each radius gives points on the same line.](figures/many-radii.svg)
+
+# 9. Carry the idea to triangles
+
+Ask for a triangle with sides 3 cm, 5 cm and 7 cm. Draw PQ = 3 cm. What are we looking for? A point 5 cm from P *and* 7 cm from Q. All points 5 cm from P make one circle. All points 7 cm from Q make another. Where they meet is our third corner.
+
+![The same thinking builds a triangle.](figures/triangle.svg)
+
+They may already have drawn such triangles. Go back to them now and ask what was really happening. Then ask for 3, 4 and 9, and let them discover why it fails.
+
+# Where students get stuck
+
+| What you hear or see | What to do |
+|---|---|
+| "The bisector is just the midpoint." | Go back to the walking. Ask for a second spot, then a third. |
+| "The arcs must be above and below." | Do the same-side construction. |
+| The compass opening changes between A and B. | Ask: is this point still equally far from both? Let them measure. |
+| "The line must be vertical." | Draw AB slanting and repeat. |
+| "The radius must be exactly 5 cm." | Let them choose their own. Compare the lines. |
+
+# To check understanding
+
+1. A point P on the perpendicular bisector of AB is 7 cm from A. How far is it from B?
+2. Construct the perpendicular bisector of a segment drawn 1 cm from the bottom of the page.
+3. Three houses need one well at the same distance from all three. Where should it be dug? (Each pair of houses has its own perpendicular bisector. Two of them are enough to fix the spot.)
+
+*Answers:* (1) 7 cm. (2) Use two different radii, both above the segment. (3) Where the perpendicular bisectors of two of the sides cross.
+
+# Time and what follows
+
+I suggest two sessions: steps 1 to 3 on the ground and on the board, steps 4 to 9 with compass and paper. Do not rush. These are foundational ideas and we will need to come back to them.
+
+The same way of thinking carries into the other constructions: a right angle, then 45° and 22½°; the six-petal flower and the hexagon, which give 60°, 30° and 120°. In each, ask the same two questions. *What rule should the point obey? Which circle holds all such points?*

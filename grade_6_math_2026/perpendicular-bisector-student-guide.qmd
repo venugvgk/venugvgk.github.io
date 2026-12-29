@@ -1,0 +1,180 @@
+---
+title: Perpendicular bisector - student guide
+date: 2026-12-29
+page-layout: article
+format:
+  html:
+    toc: true
+    number-sections: false
+    code-fold: false
+---
+
+You can read this on your own. Keep a pencil, a ruler, a compass and some plain paper with you. When you see **Stop and think**, really stop. Try it before you read on.
+
+{{< downloadthis perpendicular-bisector-student-guide.pdf dname="perpendicular-bisector-student-guide" label="Download student guide (PDF)" icon="file-earmark-pdf" type="success" >}}
+
+# 1. Two friends and you
+
+Asha and Bala are standing 8 metres apart. You want to stand so that you are **exactly as far from Asha as you are from Bala**.
+
+Where will you stand?
+
+![Halfway between them: 4 m from each.](figures/friends.svg)
+
+Halfway, of course. We will call Asha's spot **A**, Bala's spot **B**, and the halfway spot **M**.
+
+> **Stop and think.** Is M the *only* place where you can stand? Take a sheet of paper, mark A and B, and hunt for another.
+
+# 2. More spots
+
+There are more. Walk away from the line joining your friends, in the right direction, and you can find a spot that is 5 m from Asha and also 5 m from Bala. You can do it on the other side too.
+
+![All the green spots are equally far from A and from B. For each one, the two distances match.](figures/many-spots.svg)
+
+The two distances need not be 4 m or 5 m. They only need to be **equal to each other**.
+
+There is a short word for this. A point that is the same distance from A and from B is **equidistant** from A and B.
+
+# 3. Which way should you walk?
+
+Start at M. You want to walk so that at every step you stay equidistant from A and B. Which way will you go?
+
+Suppose you lean a little towards Bala.
+
+![Lean towards B, and you are 4.0 m from B but 6.9 m from A. The rule is broken.](figures/wrong-way.svg)
+
+Now you are nearer to Bala than to Asha. Leaning towards Asha causes the same trouble the other way round. So you must not lean at all. You must walk **straight out**, making the same angle on both sides.
+
+Here is a way to do it with only a measuring tape. Take a small step. Measure to A. Measure to B. If they match, good. If not, shift a little until they do. Then step again.
+
+![Step, measure, step, measure. Your footprints make a straight line.](figures/small-steps.svg)
+
+A line is what a moving point leaves behind. Your footprints are making one.
+
+# 4. Giving the line a name
+
+Look at the angles. On the two sides of your path, the angles with AB are equal. Together they make a straight angle, 180°. So each one is **90°**.
+
+Your line does two things:
+
+- It cuts AB into two equal parts. To **bisect** means to cut into two equal parts.
+- It meets AB at 90°. Lines that meet at 90° are **perpendicular**.
+
+![The small square at M means 90°. The single strokes mean that AM and MB are equal.](figures/named.svg)
+
+> The **perpendicular bisector** of AB is the line made of **all the points that are equidistant from A and B**.
+
+# 5. Check it with your hands
+
+Draw a segment AB on thin paper. Fold the paper so that B falls exactly on A. Press the fold. Open it.
+
+![The crease is the perpendicular bisector.](figures/fold.svg)
+
+Mark any point on the crease. Measure its distance from A and from B. Try three different points.
+
+> **Stop and think.** Why must the two distances be equal? Look at what the fold places on top of what.
+
+# 6. Remember the circle
+
+Measuring step by step is slow and rough. Can we find the right points exactly? For this, we need an old friend.
+
+What is a circle? It is the collection of **all points at a fixed distance from one point**, the centre.
+
+![Every point on this circle is 3 cm from O.](figures/circle.svg)
+
+So a compass is a machine for finding points at a fixed distance. Draw AB = 8 cm. Open your compass to 5 cm and draw a circle with centre A.
+
+![You have just found *every* point that is 5 cm from A.](figures/one-circle.svg)
+
+# 7. Two circles
+
+> **Stop and think.** You want points that are 5 cm from A *and* 5 cm from B. What will you draw next?
+
+Draw another circle, with centre B and the same radius.
+
+![The circles cross at X and Y.](figures/two-circles.svg)
+
+Look at X. It is on the circle round A, so it is 5 cm from A. It is also on the circle round B, so it is 5 cm from B. X is equidistant from A and B. So is Y.
+
+So X and Y are both on the perpendicular bisector. Only one straight line can pass through two points. Join them.
+
+![The line through X and Y is the perpendicular bisector of AB.](figures/joined.svg)
+
+## What if the circles are too small?
+
+Try a radius of 3 cm. Half of AB is 4 cm, so 3 cm is less than half.
+
+![The circles cannot reach each other. No point is 3 cm from both A and B.](figures/radius-small.svg)
+
+Now try exactly 4 cm.
+
+![They touch at just one point, M. One point is not enough to fix a line.](figures/radius-half.svg)
+
+So the radius must be **more than half of AB**. Now you know why.
+
+# 8. The construction, step by step
+
+We do not need whole circles. Small pieces near the crossing places are enough. These pieces are called **arcs**.
+
+1. Draw the segment AB. Here it is 8 cm.
+2. Open the compass to more than half of AB, say 5 cm. With the needle on A, draw one arc above and one below.
+3. **Do not change the opening.** Move the needle to B. Cut both arcs. Name the crossings X and Y.
+4. Join X and Y with a ruler. Where it cuts AB is M, the midpoint.
+
+![Step 1](figures/step1.svg)
+
+![Step 2](figures/step2.svg)
+
+![Step 3](figures/step3.svg)
+
+![Step 4: done.](figures/step4.svg)
+
+**Check your work.** Measure AM and MB. Measure the angle at M with a protractor. What do you get?
+
+# 9. No room below?
+
+Suppose AB is very close to the bottom of your page. Do you give up?
+
+No. We only need **two** equidistant points. They can both be above the line. Cross a pair of arcs using radius 5 cm. Then cross another pair using radius 7 cm. In each pair, use the same radius from A and from B.
+
+![X and Z are both equidistant from A and B, so the line through them is the one we want.](figures/same-side.svg)
+
+In fact, every radius bigger than half of AB gives you points on the very same line.
+
+![Five different radii. All the crossings fall on one straight line.](figures/many-radii.svg)
+
+# 10. The same idea builds a triangle
+
+Can you draw a triangle with sides 3 cm, 5 cm and 7 cm?
+
+Draw PQ = 3 cm. The third corner R must be 5 cm from P and 7 cm from Q. All the points 5 cm from P lie on one circle. All the points 7 cm from Q lie on another. R is where they cross.
+
+![Two arcs find the third corner.](figures/triangle.svg)
+
+> **Stop and think.** Now try sides of 9 cm, 3 cm and 4 cm. What goes wrong, and why?
+
+![The two sides together are too short to reach.](figures/no-triangle.svg)
+
+# 11. Try these
+
+1. AB is 10 cm long. What radius can you use to draw its perpendicular bisector?
+2. P is on the perpendicular bisector of AB, and PA = 7 cm. What is PB?
+3. Draw a slanting segment of 7 cm and construct its perpendicular bisector. Does the method change?
+4. Draw a segment near the bottom edge of a page. Construct its perpendicular bisector.
+5. Divide a segment into four equal parts using only a compass and an unmarked ruler.
+6. Three houses want to share one well, at the same distance from all of them. Where should they dig?
+
+![Where should the well go?](figures/houses.svg)
+
+## Hints and answers
+
+1. Any radius more than 5 cm.
+2. 7 cm.
+3. No. The rule "equidistant from A and B" does not care which way AB points.
+4. Use two different radii, both above the segment.
+5. Bisect AB. Then bisect each half.
+6. Join the houses. Draw the perpendicular bisectors of two of these segments. The well goes where they cross. Why is that point equally far from the third house as well?
+
+# What you should carry with you
+
+A line or a circle is a collection of points that follow a rule. When you have to construct something, ask two questions. **What rule must my point follow? Where are all the points that follow it?**

@@ -1,0 +1,5 @@
+body { font-family: "Crimson Text", Georgia, serif; font-size: 1.12rem; line-height: 1.6; }
+h1, h2, h3, .title { font-family: "Fira Sans", system-ui, sans-serif; color: #2e6b47; }
+figure img { display: block; margin: 0 auto; max-width: 100%; }
+figcaption { font-size: 0.9rem; color: #666; text-align: center; }
+blockquote { background:#fdf6e8; border-left:4px solid #c8681c; padding:0.6rem 1rem; color:inherit; }
