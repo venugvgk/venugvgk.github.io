@@ -184,7 +184,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="chitra-slideshow" class="carousel slide" data-bs-interval="false">
+<div id="chitra-slideshow" class="carousel slide" data-bs-interval="false" data-bs-wrap="false">
 <div class="carousel-inner">
 <div class="carousel-item active">
 <p><img src="1ముఖపత్రం.png" class="d-block mx-auto" style="max-height: 80vh; max-width: 100%;" alt="1ముఖపత్రం"></p>
@@ -234,13 +234,31 @@ ul.task-list li input[type="checkbox"] {
 <button type="button" data-bs-target="#chitra-slideshow" data-bs-slide-to="8" aria-label="Slide 9" style="background-color: #7a2018;">
 </button>
 </div>
-<button class="carousel-control-prev" type="button" data-bs-target="#chitra-slideshow" data-bs-slide="prev">
+<button class="carousel-control-prev disabled" type="button" data-bs-target="#chitra-slideshow" data-bs-slide="prev" disabled="" aria-disabled="true">
 <span class="carousel-control-prev-icon" aria-hidden="true"></span> <span class="visually-hidden">Previous</span>
 </button>
 <button class="carousel-control-next" type="button" data-bs-target="#chitra-slideshow" data-bs-slide="next">
 <span class="carousel-control-next-icon" aria-hidden="true"></span> <span class="visually-hidden">Next</span>
 </button>
 </div>
+<script>
+const carousel = document.getElementById('chitra-slideshow');
+const previous = carousel.querySelector('.carousel-control-prev');
+const next = carousel.querySelector('.carousel-control-next');
+const lastSlide = carousel.querySelectorAll('.carousel-item').length - 1;
+
+carousel.addEventListener('slid.bs.carousel', (event) => {
+  const atFirstSlide = event.to === 0;
+  const atLastSlide = event.to === lastSlide;
+
+  previous.disabled = atFirstSlide;
+  previous.classList.toggle('disabled', atFirstSlide);
+  previous.setAttribute('aria-disabled', String(atFirstSlide));
+  next.disabled = atLastSlide;
+  next.classList.toggle('disabled', atLastSlide);
+  next.setAttribute('aria-disabled', String(atLastSlide));
+});
+</script>
 
 
 
