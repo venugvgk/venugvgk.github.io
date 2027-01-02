@@ -5,6 +5,7 @@ categories:
 date: 2027-01-01
 subtitle: On autism, adulthood and high support needs
 title: Who will stay through the night?
+image: who-will-stay-through-the-night.jpg
 ---
 
 *I write this from close personal and professional experience, with empathy and full acceptance of autistic people. If I dwell on what is difficult, it is not to question anyone's worth, but because autistics, their families and carers cannot be supported in what we are unwilling to name.*
